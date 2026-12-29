@@ -1,0 +1,134 @@
+{
+    "/dashboard": { "name": "Dashboard", "component": "dashboard" },
+    "/employees": { "name": "Employees", "component": "employees/index" },
+    "/employees/create": {
+        "name": "Add employee",
+        "component": "employees/form"
+    },
+    "/employees/import": {
+        "name": "Import employees",
+        "component": "employees/import"
+    },
+    "/employees/{employee}": {
+        "name": "the employee's page",
+        "component": "employees/show"
+    },
+    "/reports": { "name": "Reports", "component": "reports/index" },
+    "/reports/payroll": {
+        "name": "Payroll report",
+        "component": "reports/show",
+        "route": "/reports/{report}"
+    },
+    "/audit-logs": { "name": "Audit Logs", "component": "audit-logs" },
+    "/attendance/daily": {
+        "name": "Daily Attendance",
+        "component": "attendance/daily"
+    },
+    "/attendance/time-clock": {
+        "name": "Time Clock Log",
+        "component": "attendance/time-clock"
+    },
+    "/attendance/overtime": {
+        "name": "Overtime",
+        "component": "attendance/overtime"
+    },
+    "/attendance/shifts": {
+        "name": "Shift Assignment",
+        "component": "attendance/shifts"
+    },
+    "/attendance/reports": {
+        "name": "Attendance Reports",
+        "component": "attendance/reports"
+    },
+    "/leave/requests": {
+        "name": "Leave Requests",
+        "component": "leave/requests"
+    },
+    "/leave/calendar": {
+        "name": "Leave Calendar",
+        "component": "leave/calendar"
+    },
+    "/leave/balances": {
+        "name": "Leave Balances",
+        "component": "leave/balances"
+    },
+    "/leave/balances/set-up": {
+        "name": "Set up balances",
+        "component": "leave/set-up"
+    },
+    "/payroll/runs": { "name": "Payroll Runs", "component": "payroll/index" },
+    "/payroll/runs/create": {
+        "name": "New payroll",
+        "component": "payroll/create"
+    },
+    "/payroll/runs/{payrollRun}": {
+        "name": "the payroll",
+        "component": "payroll/show"
+    },
+    "/payroll/runs/{payrollRun}/employees/{payrollItem}": {
+        "name": "the payslip",
+        "component": "payroll/item"
+    },
+    "/payroll/pay-items": {
+        "name": "Allowances and Bonuses",
+        "component": "payroll/pay-items"
+    },
+    "/payroll/loans": { "name": "Loans", "component": "payroll/loans" },
+    "/payroll/settings": {
+        "name": "Payroll Settings",
+        "component": "payroll/settings"
+    },
+    "/company/profile": {
+        "name": "Company Profile",
+        "component": "company/profile"
+    },
+    "/company/departments": {
+        "name": "Departments",
+        "component": "company/departments"
+    },
+    "/company/positions": {
+        "name": "Positions",
+        "component": "company/positions"
+    },
+    "/company/salary-grades": {
+        "name": "Salary Grades",
+        "component": "company/salary-grades"
+    },
+    "/company/work-shifts": {
+        "name": "Work Shifts",
+        "component": "company/work-shifts"
+    },
+    "/company/holidays": {
+        "name": "Holidays",
+        "component": "company/holidays"
+    },
+    "/company/leave-types": {
+        "name": "Leave Types",
+        "component": "company/leave-types"
+    },
+    "/company/payroll-schedule": {
+        "name": "Payroll Schedule",
+        "component": "company/payroll-schedule"
+    },
+    "/company/time-clock": {
+        "name": "Time Clock",
+        "component": "company/time-clock"
+    },
+    "/settings/profile": { "name": "Profile", "component": "settings/profile" },
+    "/settings/security": {
+        "name": "Security",
+        "component": "settings/security"
+    },
+    "/portal": { "name": "Home", "component": "portal/dashboard" },
+    "/portal/payslips": { "name": "Payslips", "component": "portal/payslips" },
+    "/portal/attendance": {
+        "name": "Attendance",
+        "component": "portal/attendance"
+    },
+    "/portal/leave": { "name": "Leave", "component": "portal/leave" },
+    "/portal/leave/create": {
+        "name": "File leave",
+        "component": "portal/leave-create"
+    },
+    "/portal/profile": { "name": "Profile", "component": "portal/profile" }
+}

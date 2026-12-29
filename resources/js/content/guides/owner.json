@@ -1,0 +1,1245 @@
+[
+    {
+        "id": "start",
+        "title": "Start here",
+        "summary": "Set up the company: profile, departments, positions, shifts, holidays, leave types and paydays.",
+        "steps": [
+            {
+                "id": "welcome",
+                "title": "Set up your company",
+                "text": "This guide goes through Company Setup, one page at a time. Do each step on the real page. You can close the guide any time and continue later from the Guide button."
+            },
+            {
+                "id": "profile",
+                "go": "/company/profile"
+            },
+            {
+                "id": "business-type",
+                "page": "/company/profile",
+                "target": {
+                    "id": "business_type"
+                },
+                "title": "Business type",
+                "text": "Choose the type closest to yours. The suggested departments and positions come from it."
+            },
+            {
+                "id": "numbers",
+                "page": "/company/profile",
+                "target": {
+                    "section": "Government numbers"
+                },
+                "title": "Government numbers",
+                "text": "TIN, SSS, PhilHealth and Pag-IBIG numbers of the company. You can add them later."
+            },
+            {
+                "id": "profile-save",
+                "page": "/company/profile",
+                "target": [
+                    {
+                        "button": "Create company"
+                    },
+                    {
+                        "button": "Save changes"
+                    }
+                ],
+                "title": "Save the profile",
+                "text": "The other pages open after the profile is saved the first time.",
+                "do": "Fill in the form, then save it.",
+                "wait": {
+                    "saved": true
+                }
+            },
+            {
+                "id": "departments",
+                "go": "/company/departments"
+            },
+            {
+                "id": "departments-presets",
+                "page": "/company/departments",
+                "target": [
+                    {
+                        "button": "Save selected"
+                    },
+                    {
+                        "button": "Add from presets"
+                    }
+                ],
+                "title": "Use the suggestions",
+                "text": "Kinsena suggests departments for your business type. Edit the names and clear the ones you do not need. Nothing is saved before you press Save selected.",
+                "do": "Press Save selected to add them, or skip this step.",
+                "wait": {
+                    "saved": true
+                },
+                "missing": "skip",
+                "waitsForFirst": true
+            },
+            {
+                "id": "departments-add",
+                "page": "/company/departments",
+                "target": {
+                    "button": "Add department"
+                },
+                "title": "Add your own",
+                "text": "For a department that is not in the suggestions. The buttons at the end of each row edit and delete it. The other setup pages work the same way."
+            },
+            {
+                "id": "positions",
+                "go": "/company/positions"
+            },
+            {
+                "id": "positions-presets",
+                "page": "/company/positions",
+                "target": [
+                    {
+                        "button": "Save selected"
+                    },
+                    {
+                        "button": "Add from presets"
+                    },
+                    {
+                        "button": "Add position"
+                    },
+                    {
+                        "button": "Go to Departments"
+                    }
+                ],
+                "title": "Positions",
+                "text": "The job titles in your company. Each one belongs to a department. Save the suggestions you need or add your own.",
+                "do": "Press Save selected to add them, or skip this step.",
+                "wait": {
+                    "saved": true
+                },
+                "waitsForFirst": true
+            },
+            {
+                "id": "salary-grades",
+                "go": "/company/salary-grades"
+            },
+            {
+                "id": "salary-grades-presets",
+                "page": "/company/salary-grades",
+                "target": [
+                    {
+                        "button": "Save selected"
+                    },
+                    {
+                        "button": "Add from presets"
+                    },
+                    {
+                        "button": "Add salary grade"
+                    }
+                ],
+                "title": "Salary grades",
+                "text": "A grade is a pay range. Positions can use one, and it is optional. Check the amounts before you save them.",
+                "do": "Press Save selected to add them, or skip this step.",
+                "wait": {
+                    "saved": true
+                },
+                "waitsForFirst": true
+            },
+            {
+                "id": "work-shifts",
+                "go": "/company/work-shifts"
+            },
+            {
+                "id": "work-shifts-presets",
+                "page": "/company/work-shifts",
+                "target": [
+                    {
+                        "button": "Save selected"
+                    },
+                    {
+                        "button": "Add from presets"
+                    },
+                    {
+                        "button": "Add work shift"
+                    }
+                ],
+                "title": "Work shifts",
+                "text": "Start, end, break and the minutes someone may be late. Late, undertime and overtime are worked out from the shift, so check these times.",
+                "do": "Press Save selected to add them, or skip this step.",
+                "wait": {
+                    "saved": true
+                },
+                "waitsForFirst": true
+            },
+            {
+                "id": "holidays",
+                "go": "/company/holidays"
+            },
+            {
+                "id": "holidays-presets",
+                "page": "/company/holidays",
+                "target": [
+                    {
+                        "button": "Save selected"
+                    },
+                    {
+                        "button": "Add national holidays"
+                    },
+                    {
+                        "button": "Add holiday"
+                    }
+                ],
+                "title": "Holidays",
+                "text": "Save the national holidays, then add the local ones of your city. Holiday pay follows this list.",
+                "do": "Press Save selected to add them, or skip this step.",
+                "wait": {
+                    "saved": true
+                },
+                "waitsForFirst": true
+            },
+            {
+                "id": "leave-types",
+                "go": "/company/leave-types"
+            },
+            {
+                "id": "leave-types-presets",
+                "page": "/company/leave-types",
+                "target": [
+                    {
+                        "button": "Save selected"
+                    },
+                    {
+                        "button": "Add from presets"
+                    },
+                    {
+                        "button": "Add leave type"
+                    }
+                ],
+                "title": "Leave types",
+                "text": "The kinds of leave your employees can file, with the days for each year.",
+                "do": "Press Save selected to add them, or skip this step.",
+                "wait": {
+                    "saved": true
+                },
+                "waitsForFirst": true
+            },
+            {
+                "id": "payroll-schedule",
+                "go": "/company/payroll-schedule"
+            },
+            {
+                "id": "frequency",
+                "page": "/company/payroll-schedule",
+                "target": {
+                    "id": "frequency"
+                },
+                "title": "How often you pay",
+                "text": "Choose how often you pay. The cut-off dates and paydays below follow from it."
+            },
+            {
+                "id": "periods",
+                "page": "/company/payroll-schedule",
+                "target": {
+                    "heading": "Next pay periods"
+                },
+                "title": "Check the dates",
+                "text": "These are the next cut-offs and paydays. If one is wrong, change the schedule."
+            },
+            {
+                "id": "schedule-save",
+                "page": "/company/payroll-schedule",
+                "target": {
+                    "button": "Save schedule"
+                },
+                "title": "Save the schedule",
+                "text": "Payroll needs this schedule before you can create the first run.",
+                "do": "Press Save schedule, or skip this if it is saved already.",
+                "wait": {
+                    "saved": true
+                }
+            }
+        ]
+    },
+    {
+        "id": "add-employee",
+        "title": "Add an employee",
+        "summary": "One by one with the form, or many at once from a spreadsheet.",
+        "needsCompany": true,
+        "steps": [
+            {
+                "id": "employees",
+                "go": "/employees"
+            },
+            {
+                "id": "open-form",
+                "page": "/employees",
+                "target": {
+                    "button": "Add employee"
+                },
+                "title": "Add one employee",
+                "text": "Use the form when you add a few people.",
+                "do": "Click Add employee.",
+                "wait": {
+                    "page": "/employees/create"
+                }
+            },
+            {
+                "id": "name",
+                "page": "/employees/create",
+                "target": {
+                    "section": "Employee"
+                },
+                "title": "Who they are",
+                "text": "Name, employee ID and photo. Fields without \"(optional)\" are required."
+            },
+            {
+                "id": "job",
+                "page": "/employees/create",
+                "target": {
+                    "section": "Job"
+                },
+                "title": "Job",
+                "text": "Department, position, date hired and employment status. The lists come from Company Setup."
+            },
+            {
+                "id": "salary",
+                "page": "/employees/create",
+                "target": {
+                    "section": "Salary"
+                },
+                "title": "Salary",
+                "text": "Choose monthly, daily or hourly pay and enter the amount. Payroll uses it as the basic pay."
+            },
+            {
+                "id": "contact",
+                "page": "/employees/create",
+                "target": {
+                    "section": "Contact"
+                },
+                "title": "Contact",
+                "text": "Enter their own email here. You can send the portal invitation to it later."
+            },
+            {
+                "id": "government",
+                "page": "/employees/create",
+                "target": {
+                    "section": "Government numbers"
+                },
+                "title": "Government numbers and bank",
+                "text": "SSS, PhilHealth, Pag-IBIG, TIN and the bank account. You can complete these later."
+            },
+            {
+                "id": "save",
+                "page": "/employees/create",
+                "target": {
+                    "button": "Save"
+                },
+                "title": "Save",
+                "text": "Save and add another keeps the form open for the next person.",
+                "do": "Fill in the form and press Save. To add nobody now, skip this step.",
+                "wait": {
+                    "saved": true
+                }
+            },
+            {
+                "id": "back",
+                "go": "/employees"
+            },
+            {
+                "id": "open-import",
+                "page": "/employees",
+                "target": [
+                    {
+                        "button": "Import"
+                    },
+                    {
+                        "button": "Import a spreadsheet"
+                    }
+                ],
+                "title": "Add many at once",
+                "text": "If your list is in Excel, import it.",
+                "do": "Click Import.",
+                "wait": {
+                    "page": "/employees/import"
+                }
+            },
+            {
+                "id": "template",
+                "page": "/employees/import",
+                "target": {
+                    "button": "Download template"
+                },
+                "title": "Download the template",
+                "text": "Fill in one row for each employee and keep the column names as they are."
+            },
+            {
+                "id": "file",
+                "page": "/employees/import",
+                "target": {
+                    "id": "file"
+                },
+                "title": "Choose your file",
+                "text": "Pick the file you filled in, then press Check file. You see every row and its mistakes before anything is added."
+            }
+        ]
+    },
+    {
+        "id": "employee-login",
+        "title": "Give an employee a login",
+        "summary": "Invite them to the employee portal, what they do with the link, and how they sign in.",
+        "needsCompany": true,
+        "steps": [
+            {
+                "id": "about",
+                "title": "How employees sign in",
+                "text": "You do not make a password for them. You create an invitation link for one employee, and they choose their own email and password with it. They see only their own payslips, attendance and leave."
+            },
+            {
+                "id": "employees",
+                "go": "/employees"
+            },
+            {
+                "id": "open-employee",
+                "page": "/employees",
+                "target": {
+                    "link": "/employees/{employee}"
+                },
+                "title": "Choose an employee",
+                "text": "Pick the person who needs a login.",
+                "do": "Click a name in the list.",
+                "wait": {
+                    "page": "/employees/{employee}"
+                },
+                "missing": {
+                    "text": "You have no employees yet. Add one first, then come back to this guide.",
+                    "guide": "add-employee"
+                }
+            },
+            {
+                "id": "access",
+                "page": "/employees/{employee}",
+                "target": {
+                    "section": "Portal access"
+                },
+                "title": "Portal access",
+                "text": "Here you see whether this person can sign in: not invited, invited, on or off."
+            },
+            {
+                "id": "create-link",
+                "page": "/employees/{employee}",
+                "target": [
+                    {
+                        "button": "Create invitation link"
+                    },
+                    {
+                        "button": "Make a new link"
+                    }
+                ],
+                "title": "Create the link",
+                "text": "The link works for 7 days and only once.",
+                "do": "Click the button. This invites the employee, so skip it if you only want to look.",
+                "wait": {
+                    "saved": true
+                },
+                "missing": "skip"
+            },
+            {
+                "id": "copy-link",
+                "page": "/employees/{employee}",
+                "target": {
+                    "aria": "Invitation link"
+                },
+                "title": "Copy and send it",
+                "text": "Press Copy and send the link to this employee only, by Messenger, Viber, SMS or email. It is not shown again after you leave this page. If it gets lost, make a new one.",
+                "missing": "skip"
+            },
+            {
+                "id": "email-link",
+                "page": "/employees/{employee}",
+                "target": {
+                    "button": "Email a new link to"
+                },
+                "title": "Or let Kinsena email it",
+                "text": "This sends a new link to the email in their record. The earlier link stops working.",
+                "missing": "skip"
+            },
+            {
+                "id": "their-side",
+                "title": "What the employee does",
+                "text": "They open the link on their phone, check the sign-in email, type a password twice and press Create account. They land in the employee portal right away."
+            },
+            {
+                "id": "next-time",
+                "title": "How they sign in after that",
+                "text": "They open the same Login page as you and enter their own email and password. Kinsena opens the employee portal for them and the dashboard for you."
+            },
+            {
+                "id": "test",
+                "title": "Try it yourself",
+                "text": "Open the link in a private window (Ctrl+Shift+N in Chrome). In your normal window you are signed in as the owner, so the link asks you to log out first."
+            },
+            {
+                "id": "turn-off",
+                "page": "/employees/{employee}",
+                "target": [
+                    {
+                        "button": "Turn off access"
+                    },
+                    {
+                        "button": "Turn on access"
+                    }
+                ],
+                "title": "Turn off access",
+                "text": "Stops them from signing in and keeps the login. Turn it on again any time. Access also ends when someone leaves the company.",
+                "missing": "skip"
+            },
+            {
+                "id": "remove",
+                "page": "/employees/{employee}",
+                "target": [
+                    {
+                        "button": "Remove login"
+                    },
+                    {
+                        "section": "Portal access"
+                    }
+                ],
+                "title": "Forgotten password or lost phone",
+                "text": "When a login is on, Remove login appears here. Use it, then create a new invitation link. Their record, attendance and leave stay."
+            }
+        ]
+    },
+    {
+        "id": "attendance",
+        "title": "Shifts and daily attendance",
+        "summary": "Assign shifts, record the day, approve overtime and check the cut-off.",
+        "needsCompany": true,
+        "steps": [
+            {
+                "id": "shifts",
+                "go": "/attendance/shifts"
+            },
+            {
+                "id": "open-assign",
+                "page": "/attendance/shifts",
+                "target": {
+                    "button": "Assign shift"
+                },
+                "title": "Give everyone a shift",
+                "text": "Without a shift, late and undertime are not counted.",
+                "do": "Click Assign shift.",
+                "wait": {
+                    "open": {
+                        "id": "work_shift_id"
+                    }
+                },
+                "missing": {
+                    "text": "Shifts can be assigned once you have a work shift and at least one employee. Add them first, then come back.",
+                    "guide": "add-employee"
+                }
+            },
+            {
+                "id": "who",
+                "page": "/attendance/shifts",
+                "dialog": true,
+                "target": {
+                    "id": "target"
+                },
+                "title": "Who",
+                "text": "Everyone, one department, or the people you selected in the list."
+            },
+            {
+                "id": "which-shift",
+                "page": "/attendance/shifts",
+                "dialog": true,
+                "target": {
+                    "id": "work_shift_id"
+                },
+                "title": "Which shift",
+                "text": "The list comes from Work Shifts in Company Setup."
+            },
+            {
+                "id": "dates",
+                "page": "/attendance/shifts",
+                "dialog": true,
+                "target": {
+                    "id": "starts_on"
+                },
+                "title": "From which day",
+                "text": "The shift counts from this day. Leave the last day empty if it has no end.",
+                "do": "Press Assign to save it, or Cancel to change nothing.",
+                "wait": {
+                    "closed": true
+                }
+            },
+            {
+                "id": "shuffle",
+                "page": "/attendance/shifts",
+                "target": {
+                    "button": "Shuffle shifts"
+                },
+                "title": "Rotating shifts",
+                "text": "Shuffle shifts makes a schedule for several weeks that you can check before you save it. Weekly schedule shows who works when.",
+                "missing": "skip"
+            },
+            {
+                "id": "daily",
+                "go": "/attendance/daily"
+            },
+            {
+                "id": "date",
+                "page": "/attendance/daily",
+                "target": {
+                    "aria": "Date"
+                },
+                "title": "Choose the day",
+                "text": "The page opens on today. Go back with the arrow to fix an earlier day.",
+                "missing": "skip"
+            },
+            {
+                "id": "rows",
+                "page": "/attendance/daily",
+                "target": {
+                    "id": "select-page"
+                },
+                "title": "Record the day",
+                "text": "Times are filled in from each shift. Change only what was different. Tick people to mark several at once.",
+                "missing": {
+                    "text": "The list shows after you add employees.",
+                    "guide": "add-employee"
+                }
+            },
+            {
+                "id": "save",
+                "page": "/attendance/daily",
+                "target": {
+                    "button": "Save"
+                },
+                "title": "Save the day",
+                "text": "Nothing is recorded until you save. Times from the time clock arrive here by themselves.",
+                "missing": "skip"
+            },
+            {
+                "id": "overtime",
+                "go": "/attendance/overtime"
+            },
+            {
+                "id": "approve",
+                "page": "/attendance/overtime",
+                "target": [
+                    {
+                        "button": "Approve"
+                    },
+                    {
+                        "heading": "Overtime"
+                    }
+                ],
+                "title": "Approve overtime",
+                "text": "Work after the shift lands here. Only approved overtime is paid. Approve or Decline each one, or tick several and use Approve selected."
+            },
+            {
+                "id": "reports",
+                "go": "/attendance/reports"
+            },
+            {
+                "id": "totals",
+                "page": "/attendance/reports",
+                "target": {
+                    "heading": "Attendance Reports"
+                },
+                "title": "Check the cut-off",
+                "text": "Days worked, late, undertime, overtime and absences for each person. Look at it before you run payroll."
+            }
+        ]
+    },
+    {
+        "id": "time-clock",
+        "title": "Time clock on the phone",
+        "summary": "Fingerprint and location check for Time in and Time out, and the log to review.",
+        "needsCompany": true,
+        "steps": [
+            {
+                "id": "settings",
+                "go": "/company/time-clock"
+            },
+            {
+                "id": "enable",
+                "page": "/company/time-clock",
+                "target": {
+                    "id": "is_enabled"
+                },
+                "title": "Turn it on",
+                "text": "Employees then see Time in and Time out in their portal. They confirm with the fingerprint, face or PIN of their own phone. Each person needs a portal login first.",
+                "missing": {
+                    "text": "The time clock is not available yet. The latest database migration has to run first."
+                }
+            },
+            {
+                "id": "outside",
+                "page": "/company/time-clock",
+                "target": {
+                    "id": "outside_rule"
+                },
+                "title": "When someone is somewhere else",
+                "text": "Accept and mark for review records the time and flags it for you. Do not accept refuses it. Start with the first one while everybody gets used to it.",
+                "missing": "skip"
+            },
+            {
+                "id": "site",
+                "page": "/company/time-clock",
+                "target": {
+                    "button": "Add site"
+                },
+                "title": "Put your office on the map",
+                "text": "Add a site, then click its place on the map or drag the pin. Use my current location works when you are at the office.",
+                "missing": "skip"
+            },
+            {
+                "id": "radius",
+                "page": "/company/time-clock",
+                "target": {
+                    "label": "Radius (metres)"
+                },
+                "title": "Radius",
+                "text": "How far from the pin still counts as at work. A phone can be off by many metres indoors, so do not set it too small.",
+                "missing": "skip"
+            },
+            {
+                "id": "network",
+                "page": "/company/time-clock",
+                "target": {
+                    "heading": "Office network"
+                },
+                "title": "Office network",
+                "text": "Someone on the office Wi-Fi counts as at work, also when the phone gives no location. It needs the public address of your internet.",
+                "missing": "skip"
+            },
+            {
+                "id": "save",
+                "page": "/company/time-clock",
+                "target": {
+                    "button": "Save time clock"
+                },
+                "title": "Save",
+                "text": "The settings count from the next Time in.",
+                "do": "Press Save time clock, or skip this to change nothing.",
+                "wait": {
+                    "saved": true
+                },
+                "missing": "skip"
+            },
+            {
+                "id": "phone",
+                "title": "What the employee does once",
+                "text": "They open the portal on the phone they bring to work, press Register this phone, read what is recorded, agree, and enter their password. After that they press Time in and Time out. The fingerprint never leaves the phone."
+            },
+            {
+                "id": "log",
+                "go": "/attendance/time-clock"
+            },
+            {
+                "id": "period",
+                "page": "/attendance/time-clock",
+                "target": {
+                    "heading": "Time Clock Log"
+                },
+                "title": "Every Time in and Time out",
+                "text": "Each entry shows the time, the place and whether it needs a look."
+            },
+            {
+                "id": "review",
+                "page": "/attendance/time-clock",
+                "target": {
+                    "button": "Mark as reviewed"
+                },
+                "title": "Review flagged entries",
+                "text": "Check the place, then mark the entry as reviewed. To correct a time, open Daily Attendance.",
+                "missing": "skip"
+            },
+            {
+                "id": "lost-phone",
+                "title": "New or lost phone",
+                "text": "Open the employee's page and press Remove phone under Time clock phone. They can then register the new one."
+            }
+        ]
+    },
+    {
+        "id": "leave",
+        "title": "Leave",
+        "summary": "Set up balances, decide on requests, see the calendar and close the year.",
+        "needsCompany": true,
+        "steps": [
+            {
+                "id": "balances",
+                "go": "/leave/balances"
+            },
+            {
+                "id": "open-setup",
+                "page": "/leave/balances",
+                "target": {
+                    "button": "Set up balances"
+                },
+                "title": "Set up the days",
+                "text": "Do this once for each year.",
+                "do": "Click Set up balances.",
+                "wait": {
+                    "page": "/leave/balances/set-up"
+                },
+                "missing": {
+                    "text": "Balances need at least one leave type and one employee. Add them first, then come back.",
+                    "guide": "add-employee"
+                }
+            },
+            {
+                "id": "check-days",
+                "page": "/leave/balances/set-up",
+                "target": [
+                    {
+                        "button": "Save balances"
+                    },
+                    {
+                        "heading": "Set up balances"
+                    }
+                ],
+                "title": "Check, then save",
+                "text": "The days come from your leave types. If some were already used this year, enter only the days left. Save balances records them."
+            },
+            {
+                "id": "back",
+                "go": "/leave/balances"
+            },
+            {
+                "id": "close-year",
+                "page": "/leave/balances",
+                "target": {
+                    "button": "Close leave year"
+                },
+                "title": "At the end of the year",
+                "text": "Here you decide for each person what happens to unused days. You see the result before you confirm.",
+                "missing": "skip"
+            },
+            {
+                "id": "requests",
+                "go": "/leave/requests"
+            },
+            {
+                "id": "file",
+                "page": "/leave/requests",
+                "target": {
+                    "button": "File leave"
+                },
+                "title": "File for someone",
+                "text": "Employees file their own leave in the portal. Use this button for someone without a login."
+            },
+            {
+                "id": "open-request",
+                "page": "/leave/requests",
+                "target": [
+                    {
+                        "link": "/leave/requests/{leaveRequest}"
+                    },
+                    {
+                        "heading": "Leave Requests"
+                    }
+                ],
+                "title": "Decide on a request",
+                "text": "Open a request to see the reason, the attachment and the days left, then Approve or Decline. The number in the menu shows how many are waiting."
+            },
+            {
+                "id": "calendar",
+                "go": "/leave/calendar"
+            },
+            {
+                "id": "month",
+                "page": "/leave/calendar",
+                "target": [
+                    {
+                        "button": "This month"
+                    },
+                    {
+                        "heading": "Leave Calendar"
+                    }
+                ],
+                "title": "Who is away",
+                "text": "Approved and waiting leave by day. Look here before you approve two people on the same day."
+            }
+        ]
+    },
+    {
+        "id": "payroll",
+        "title": "Payroll",
+        "summary": "From settings and loans to an approved run, payslips and 13th month pay.",
+        "needsCompany": true,
+        "steps": [
+            {
+                "id": "settings",
+                "go": "/payroll/settings"
+            },
+            {
+                "id": "contributions",
+                "page": "/payroll/settings",
+                "target": {
+                    "id": "contribution_timing"
+                },
+                "title": "When to deduct contributions",
+                "text": "Choose the cut-off for SSS, PhilHealth and Pag-IBIG, then save.",
+                "missing": {
+                    "text": "Payroll needs a database update first. Run the latest migration, then open this guide again."
+                }
+            },
+            {
+                "id": "pay-items",
+                "go": "/payroll/pay-items"
+            },
+            {
+                "id": "add-item",
+                "page": "/payroll/pay-items",
+                "target": {
+                    "button": "Add"
+                },
+                "title": "Allowances and bonuses",
+                "text": "Add an allowance for every payroll or a bonus for one date. It is added to the runs by itself.",
+                "missing": "skip"
+            },
+            {
+                "id": "loans",
+                "go": "/payroll/loans"
+            },
+            {
+                "id": "add-loan",
+                "page": "/payroll/loans",
+                "target": {
+                    "button": "Add loan"
+                },
+                "title": "Loans and cash advances",
+                "text": "Enter the amount and the deduction per payroll. Payroll takes it off each payday until it is paid back.",
+                "missing": "skip"
+            },
+            {
+                "id": "runs",
+                "go": "/payroll/runs"
+            },
+            {
+                "id": "new",
+                "page": "/payroll/runs",
+                "target": [
+                    {
+                        "button": "New payroll"
+                    },
+                    {
+                        "button": "Start the first payroll"
+                    }
+                ],
+                "title": "Start a payroll",
+                "text": "Finish the attendance and overtime of the cut-off first.",
+                "do": "Click New payroll.",
+                "wait": {
+                    "page": "/payroll/runs/create"
+                }
+            },
+            {
+                "id": "type",
+                "page": "/payroll/runs/create",
+                "target": {
+                    "id": "type"
+                },
+                "title": "What are you paying?",
+                "text": "Regular payroll for a cut-off. Choose 13th month pay here in December.",
+                "missing": {
+                    "text": "A payroll needs a saved payroll schedule and at least one employee. Add them first, then come back.",
+                    "guide": "add-employee"
+                }
+            },
+            {
+                "id": "period",
+                "page": "/payroll/runs/create",
+                "target": {
+                    "id": "period"
+                },
+                "title": "Cut-off and payday",
+                "text": "The next cut-off without a payroll is already chosen. If you pick one that has a payroll, a link opens it.",
+                "missing": "skip"
+            },
+            {
+                "id": "create",
+                "page": "/payroll/runs/create",
+                "target": {
+                    "button": "Create draft"
+                },
+                "title": "Create the draft",
+                "text": "A draft can be changed or deleted. Nobody is paid by it.",
+                "do": "Click Create draft, or skip this and open an earlier payroll.",
+                "wait": {
+                    "saved": true
+                },
+                "missing": "skip"
+            },
+            {
+                "id": "runs-list",
+                "go": "/payroll/runs"
+            },
+            {
+                "id": "open-run",
+                "page": "/payroll/runs",
+                "target": {
+                    "link": "/payroll/runs/{payrollRun}"
+                },
+                "title": "Open a payroll",
+                "text": "Drafts, submitted, approved and paid runs are all in this list.",
+                "do": "Click a payroll.",
+                "wait": {
+                    "page": "/payroll/runs/{payrollRun}"
+                },
+                "missing": {
+                    "text": "There is no payroll to open yet. Create a draft when you are ready, then come back to see the rest."
+                }
+            },
+            {
+                "id": "figures",
+                "page": "/payroll/runs/{payrollRun}",
+                "target": {
+                    "button": "Update figures"
+                },
+                "title": "Update figures",
+                "text": "Press this after you change attendance, overtime, leave, a loan or a salary. The draft is worked out again.",
+                "missing": "skip"
+            },
+            {
+                "id": "no-attendance",
+                "page": "/payroll/runs/{payrollRun}",
+                "target": {
+                    "section": "Days without attendance"
+                },
+                "title": "Days without attendance",
+                "text": "Choose whether these days count as worked or absent. You can also record them in Daily Attendance and update the figures.",
+                "missing": "skip"
+            },
+            {
+                "id": "payslip",
+                "page": "/payroll/runs/{payrollRun}",
+                "target": {
+                    "link": "/payroll/runs/{payrollRun}/employees/{payrollItem}"
+                },
+                "title": "Check one person",
+                "text": "Open a few names and compare them with your own figures.",
+                "do": "Click a name.",
+                "wait": {
+                    "page": "/payroll/runs/{payrollRun}/employees/{payrollItem}"
+                },
+                "missing": "skip"
+            },
+            {
+                "id": "adjust",
+                "page": "/payroll/runs/{payrollRun}/employees/{payrollItem}",
+                "target": {
+                    "section": "Adjustments"
+                },
+                "title": "The payslip",
+                "text": "All pay and deductions of one person. While the payroll is a draft, you can add an adjustment here.",
+                "missing": "skip"
+            },
+            {
+                "id": "pdf",
+                "page": "/payroll/runs/{payrollRun}/employees/{payrollItem}",
+                "target": {
+                    "button": "Download PDF"
+                },
+                "title": "Print or PDF",
+                "text": "Employees with a login see the payslip in their portal after you approve the payroll.",
+                "missing": "skip"
+            },
+            {
+                "id": "back",
+                "page": "/payroll/runs/{payrollRun}/employees/{payrollItem}",
+                "target": {
+                    "button": "Back to the payroll"
+                },
+                "title": "Go back",
+                "text": "Return to the whole run.",
+                "do": "Click Back to the payroll.",
+                "wait": {
+                    "page": "/payroll/runs/{payrollRun}"
+                },
+                "missing": "skip"
+            },
+            {
+                "id": "submit",
+                "page": "/payroll/runs/{payrollRun}",
+                "target": [
+                    {
+                        "button": "Submit for approval"
+                    },
+                    {
+                        "button": "Approve"
+                    },
+                    {
+                        "button": "Mark as paid"
+                    },
+                    {
+                        "button": "Reopen"
+                    }
+                ],
+                "title": "Submit, approve, pay",
+                "text": "Submit for approval locks the draft. Approve makes it final and shows the payslips. Mark as paid after you send the money. Kinsena does not transfer money. Reopen takes an approved run back."
+            }
+        ]
+    },
+    {
+        "id": "reports",
+        "title": "Reports and exports",
+        "summary": "Payroll, government contributions, attendance, employees and leave as PDF, Excel or CSV.",
+        "needsCompany": true,
+        "steps": [
+            {
+                "id": "reports",
+                "go": "/reports"
+            },
+            {
+                "id": "list",
+                "page": "/reports",
+                "target": {
+                    "heading": "Payroll"
+                },
+                "title": "Five groups of reports",
+                "text": "Payroll, Government Contributions, Attendance, Employees and Leave. The links open the periods you need most."
+            },
+            {
+                "id": "open",
+                "page": "/reports",
+                "target": {
+                    "link": "/reports/payroll"
+                },
+                "title": "Open a report",
+                "text": "The latest approved payroll comes first.",
+                "do": "Click the first payroll link.",
+                "wait": {
+                    "page": "/reports/payroll"
+                },
+                "missing": {
+                    "text": "Payroll reports show after the first payroll is approved. The attendance, employee and leave reports work now."
+                }
+            },
+            {
+                "id": "export",
+                "page": "/reports/payroll",
+                "target": {
+                    "button": "Export"
+                },
+                "title": "Export",
+                "text": "Choose the view and period first, because the export follows them. Then choose PDF, Excel or CSV.",
+                "missing": "skip"
+            }
+        ]
+    },
+    {
+        "id": "audit-logs",
+        "title": "Audit logs",
+        "summary": "Who changed what, and when.",
+        "needsCompany": true,
+        "steps": [
+            {
+                "id": "logs",
+                "go": "/audit-logs"
+            },
+            {
+                "id": "list",
+                "page": "/audit-logs",
+                "target": {
+                    "heading": "Audit Logs"
+                },
+                "title": "Everything that changed",
+                "text": "Each entry shows the person, the time and what was done. Filter by user, module or action."
+            },
+            {
+                "id": "details",
+                "page": "/audit-logs",
+                "target": {
+                    "button": "Details"
+                },
+                "title": "Before and after",
+                "text": "Details shows the old and new value of each field.",
+                "missing": "skip"
+            },
+            {
+                "id": "export",
+                "page": "/audit-logs",
+                "target": {
+                    "button": "Export"
+                },
+                "title": "Export",
+                "text": "Save the period you see as a file, for example for your accountant.",
+                "missing": "skip"
+            }
+        ]
+    },
+    {
+        "id": "account",
+        "title": "Your account",
+        "summary": "Your name and email, password, two-factor sign-in and light or dark mode.",
+        "steps": [
+            {
+                "id": "menu",
+                "menu": true,
+                "target": {
+                    "test": "sidebar-menu-button"
+                },
+                "title": "Open your settings",
+                "text": "Your account is at the bottom of the menu.",
+                "do": "Click your name, then Settings.",
+                "wait": {
+                    "page": "/settings/profile"
+                }
+            },
+            {
+                "id": "email",
+                "page": "/settings/profile",
+                "target": {
+                    "id": "email"
+                },
+                "title": "Name and email",
+                "text": "You sign in with this email. Save after you change it."
+            },
+            {
+                "id": "security",
+                "page": "/settings/profile",
+                "target": {
+                    "button": "Security"
+                },
+                "title": "Password and two-factor",
+                "text": "Kinsena may ask for your current password first. The guide continues after that.",
+                "do": "Click Security.",
+                "wait": {
+                    "page": "/settings/security"
+                }
+            },
+            {
+                "id": "password",
+                "page": "/settings/security",
+                "target": {
+                    "id": "current_password"
+                },
+                "title": "Change your password",
+                "text": "Enter the current one, then the new one twice."
+            },
+            {
+                "id": "two-factor",
+                "page": "/settings/security",
+                "target": [
+                    {
+                        "button": "Enable 2FA"
+                    },
+                    {
+                        "button": "Continue setup"
+                    },
+                    {
+                        "button": "Disable 2FA"
+                    }
+                ],
+                "title": "Two-factor sign-in",
+                "text": "Asks for a code from an app on your phone when you sign in. You can see everybody's pay, so turn it on. Keep the recovery codes in a safe place.",
+                "missing": "skip"
+            },
+            {
+                "id": "appearance",
+                "page": "/settings/security",
+                "target": {
+                    "button": "Appearance"
+                },
+                "title": "Light or dark",
+                "text": "Choose the look under Appearance, or use the sun or moon button at the top."
+            }
+        ]
+    }
+]

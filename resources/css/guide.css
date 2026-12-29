@@ -1,0 +1,151 @@
+/* The guides (resources/js/components/guide). The library draws the shade and
+   places the popover; the look is ours. */
+.guide-note {
+    right: 1rem;
+    bottom: 1rem;
+    width: min(24rem, calc(100vw - 2rem));
+}
+
+/* Above the menu bar of the employee portal on phones. */
+@media (max-width: 767px) {
+    body:has(nav[aria-label='Portal']) .guide-note {
+        bottom: calc(5rem + env(safe-area-inset-bottom));
+    }
+}
+
+.driver-popover.guide-popover {
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: min(24rem, calc(100vw - 2rem));
+    padding: 1rem;
+    border: 1px solid color-mix(in srgb, var(--k-gold-ink) 55%, transparent);
+    border-radius: 0.5rem;
+    background: var(--popover);
+    color: var(--popover-foreground);
+    font-family: inherit;
+    box-shadow: 0 10px 30px rgb(0 0 0 / 0.25);
+}
+
+.driver-popover.guide-popover:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
+.driver-popover.guide-docked {
+    inset: auto 1rem 1rem auto !important;
+}
+
+@media (max-width: 767px) {
+    body:has(nav[aria-label='Portal']) .driver-popover.guide-docked {
+        bottom: calc(5rem + env(safe-area-inset-bottom)) !important;
+    }
+}
+
+/* Nothing is pointed at, so the page stays readable. */
+body:has(.guide-docked) .driver-overlay,
+[data-guide-tucked] .driver-overlay,
+[data-guide-tucked] .driver-popover {
+    display: none !important;
+}
+
+/* The part of the page that is pointed at. */
+html:not([data-guide-tucked])
+    body:has(.guide-popover:not(.guide-docked))
+    .driver-active-element {
+    outline: 2px solid var(--k-mark);
+    outline-offset: 3px;
+}
+
+.guide-popover .driver-popover-title {
+    padding-right: 1.75rem;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.guide-popover .driver-popover-description {
+    color: var(--muted-foreground);
+    font-size: 0.875rem;
+    line-height: 1.5;
+}
+
+.guide-popover .guide-todo {
+    margin-top: 0.5rem;
+    color: var(--popover-foreground);
+    font-weight: 500;
+}
+
+.guide-popover .driver-popover-close-btn {
+    top: 0.5rem;
+    right: 0.5rem;
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.375rem;
+    color: var(--muted-foreground);
+}
+
+.guide-popover .driver-popover-close-btn:is(:hover, :focus-visible) {
+    color: var(--popover-foreground);
+}
+
+.guide-popover .driver-popover-footer {
+    flex-wrap: wrap;
+    gap: 0.5rem 0.75rem;
+    margin-top: 0.875rem;
+}
+
+.guide-popover .guide-progress {
+    color: var(--muted-foreground);
+    font-size: 0.8125rem;
+    font-variant-numeric: tabular-nums;
+}
+
+.guide-popover .driver-popover-navigation-btns {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.guide-popover .driver-popover-navigation-btns button {
+    min-height: 2rem;
+    margin: 0;
+    padding: 0.25rem 0.75rem;
+    border: 1px solid var(--border);
+    border-radius: 0.375rem;
+    background-color: transparent;
+    color: var(--popover-foreground);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.guide-popover .driver-popover-navigation-btns button:hover {
+    background-color: var(--accent);
+}
+
+.guide-popover:not(.guide-waits) .driver-popover-next-btn {
+    @apply gold-fill;
+    border-color: transparent;
+    font-weight: 600;
+}
+
+.guide-popover button:focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+}
+
+.guide-popover .driver-popover-arrow {
+    display: none;
+}
+
+@media (pointer: coarse) {
+    .guide-popover .driver-popover-navigation-btns button {
+        min-height: 2.5rem;
+    }
+}
+
+@media print {
+    .driver-overlay,
+    .driver-popover {
+        display: none !important;
+    }
+}

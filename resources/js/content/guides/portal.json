@@ -1,0 +1,136 @@
+[
+    {
+        "id": "portal-start",
+        "title": "Your portal",
+        "summary": "Payslips, attendance, leave and your details.",
+        "steps": [
+            { "id": "home", "go": "/portal" },
+            {
+                "id": "payday",
+                "page": "/portal",
+                "target": { "section": "Next payday" },
+                "title": "Home",
+                "text": "Your next payday, latest payslip, attendance and leave balance, all on one page."
+            },
+            { "id": "payslips", "go": "/portal/payslips" },
+            {
+                "id": "pdf",
+                "page": "/portal/payslips",
+                "target": [{ "button": "PDF" }, { "heading": "Payslips" }],
+                "title": "Payslips",
+                "text": "A payslip shows here after your company approves the payroll. Open one to read it, or press PDF to save it."
+            },
+            { "id": "attendance", "go": "/portal/attendance" },
+            {
+                "id": "cut-off",
+                "page": "/portal/attendance",
+                "target": [{ "aria": "Cut-off" }, { "heading": "Attendance" }],
+                "title": "Attendance",
+                "text": "Your days, late and overtime for each cut-off. If a day is wrong, tell your HR contact before payday."
+            },
+            { "id": "profile", "go": "/portal/profile" },
+            {
+                "id": "contact",
+                "page": "/portal/profile",
+                "target": { "section": "Contact" },
+                "title": "Your details",
+                "text": "Keep your phone, email and address up to date, then press Save contact details. For other changes, ask your HR contact."
+            },
+            {
+                "id": "login-email",
+                "page": "/portal/profile",
+                "target": { "id": "login_email" },
+                "title": "Sign-in email",
+                "text": "The email you use on the Login page. It can differ from your contact email."
+            },
+            {
+                "id": "account",
+                "page": "/portal/profile",
+                "target": { "aria": "Account" },
+                "title": "Password and app",
+                "text": "Open this menu to change your password, log out, or install the portal as an app. Install app shows only if your phone allows it."
+            }
+        ]
+    },
+    {
+        "id": "portal-time-clock",
+        "title": "Time in and out",
+        "summary": "Register your phone once, then time in with your fingerprint, face or PIN.",
+        "steps": [
+            { "id": "home", "go": "/portal" },
+            {
+                "id": "register",
+                "page": "/portal",
+                "target": { "button": "Register this phone" },
+                "title": "Register your phone",
+                "text": "Do this once, on the phone you bring to work. Read what is recorded, agree, enter your portal password, then confirm with your fingerprint, face or PIN.",
+                "missing": "skip"
+            },
+            {
+                "id": "punch",
+                "page": "/portal",
+                "target": [
+                    { "button": "Time in" },
+                    { "button": "Time out" },
+                    { "section": "Time clock" }
+                ],
+                "title": "Time in and Time out",
+                "text": "Allow the location when your phone asks, then confirm. Wait for the message with the time. Pressed the wrong one? Tell your HR contact.",
+                "missing": {
+                    "text": "Your company has not turned on the time clock. Your attendance is recorded another way."
+                }
+            },
+            {
+                "id": "new-phone",
+                "title": "New phone",
+                "text": "Ask your HR contact to remove the old phone. Then register the new one here."
+            }
+        ]
+    },
+    {
+        "id": "portal-leave",
+        "title": "File leave",
+        "summary": "Send a request and follow it until it is approved.",
+        "steps": [
+            { "id": "leave", "go": "/portal/leave" },
+            {
+                "id": "balances",
+                "page": "/portal/leave",
+                "target": { "id": "balances" },
+                "title": "Days left",
+                "text": "What you can still use this year. Your requests are listed below.",
+                "missing": "skip"
+            },
+            {
+                "id": "open",
+                "page": "/portal/leave",
+                "target": { "button": "File leave" },
+                "title": "New request",
+                "text": "The form opens on its own page.",
+                "do": "Tap File leave.",
+                "wait": { "page": "/portal/leave/create" },
+                "missing": {
+                    "text": "Your company has no leave types yet, so leave cannot be filed here. Ask your HR contact."
+                }
+            },
+            {
+                "id": "type",
+                "page": "/portal/leave/create",
+                "target": { "id": "leave_type_id" },
+                "title": "Leave type and dates",
+                "text": "Choose the type and the first and last day. For one day you can choose half a day.",
+                "missing": {
+                    "text": "Your company has no leave types yet, so leave cannot be filed here. Ask your HR contact."
+                }
+            },
+            {
+                "id": "send",
+                "page": "/portal/leave/create",
+                "target": { "button": "File leave" },
+                "title": "Send it",
+                "text": "You see the days it uses before you send it. Your company then approves or declines it, and the answer shows on the Leave page. You can cancel a request while it waits.",
+                "missing": "skip"
+            }
+        ]
+    }
+]

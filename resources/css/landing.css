@@ -1,0 +1,265 @@
+/*
+ * Kinsena landing page. Everything is scoped to .landing (and pages containing
+ * it), so the dashboard, auth and settings pages keep the app theme.
+ * Dark is the default; light applies when <html data-landing-theme="light">.
+ */
+@font-face {
+    font-family: 'Manrope Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('@fontsource-variable/manrope/files/manrope-latin-ext-wght-normal.woff2')
+        format('woff2-variations');
+    /* Latin Extended, including U+20B1 (peso sign). */
+    unicode-range:
+        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+        U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0;
+}
+
+@font-face {
+    font-family: 'Manrope Variable';
+    font-style: normal;
+    font-display: swap;
+    font-weight: 200 800;
+    src: url('@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2')
+        format('woff2-variations');
+    unicode-range:
+        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+        U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193,
+        U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@theme inline {
+    --font-landing: 'Manrope Variable', ui-sans-serif, system-ui, sans-serif;
+    --color-canvas: var(--k-canvas);
+    --color-panel: var(--k-panel);
+    --color-raised: var(--k-raised);
+    --color-ink: var(--k-ink);
+    --color-ink-soft: var(--k-ink-soft);
+    --color-line: var(--k-line);
+    --color-track: var(--k-track);
+    --color-gold: #d4af37;
+    --color-gold-ink: var(--k-gold-ink);
+    --color-mark: var(--k-mark);
+    --shadow-soft: var(--k-shadow);
+}
+
+/*
+ * Gold gradient surfaces. Small text, icons, thin lines and chart series stay
+ * on the flat gold tokens above.
+ */
+@utility gold-fill {
+    background-color: #d4af37;
+    background-image: linear-gradient(
+        var(--k-gold-angle),
+        var(--k-gold-from),
+        var(--k-gold-via) 50%,
+        var(--k-gold-to)
+    );
+
+    &:hover {
+        background-image: linear-gradient(
+            var(--k-gold-angle),
+            color-mix(in srgb, var(--k-gold-from), #fff 22%),
+            color-mix(in srgb, var(--k-gold-via), #fff 22%) 50%,
+            color-mix(in srgb, var(--k-gold-to), #fff 22%)
+        );
+    }
+}
+
+@utility gold-mark {
+    background-color: var(--k-mark);
+    background-image: linear-gradient(
+        var(--k-gold-angle),
+        color-mix(
+            in srgb,
+            var(--k-gold-from),
+            var(--k-gold-shade) var(--k-mark-shade)
+        ),
+        color-mix(
+                in srgb,
+                var(--k-gold-via),
+                var(--k-gold-shade) var(--k-mark-shade)
+            )
+            50%,
+        color-mix(
+            in srgb,
+            var(--k-gold-to),
+            var(--k-gold-shade) var(--k-mark-shade)
+        )
+    );
+}
+
+@utility gold-text {
+    color: transparent;
+    background-color: var(--k-gold-ink);
+    background-image: linear-gradient(
+        var(--k-gold-angle),
+        color-mix(
+            in srgb,
+            var(--k-gold-from),
+            var(--k-gold-shade) var(--k-text-shade)
+        ),
+        color-mix(
+                in srgb,
+                var(--k-gold-via),
+                var(--k-gold-shade) var(--k-text-shade)
+            )
+            50%,
+        color-mix(
+            in srgb,
+            var(--k-gold-to),
+            var(--k-gold-shade) var(--k-text-shade)
+        )
+    );
+    background-clip: text;
+}
+
+@utility gold-frame {
+    border: 2px solid transparent;
+    background:
+        linear-gradient(var(--k-panel), var(--k-panel)) padding-box,
+        linear-gradient(
+                var(--k-gold-angle),
+                var(--k-gold-from),
+                var(--k-gold-via) 50%,
+                var(--k-gold-to)
+            )
+            border-box;
+}
+
+@layer base {
+    .landing {
+        /*
+         * Gold gradient. To go back to flat gold everywhere, change the next
+         * line to: --k-gold-flat: #d4af37;
+         */
+        --k-gold-flat: initial;
+        --k-gold-from: var(--k-gold-flat, #f3e0a0);
+        --k-gold-via: var(--k-gold-flat, #d4af37);
+        --k-gold-to: var(--k-gold-flat, #b08a24);
+        --k-gold-angle: 115deg;
+        /* Mixed into the gradient where light mode needs a darker gold. */
+        --k-gold-shade: #5a3e00;
+        --k-mark-shade: 0%;
+        --k-text-shade: 0%;
+
+        --k-canvas: #0b0b0b;
+        --k-panel: #121212;
+        --k-raised: #1a1a1a;
+        --k-ink: #ffffff;
+        --k-ink-soft: #a8a8a8;
+        --k-line: rgb(255 255 255 / 0.11);
+        --k-track: rgb(255 255 255 / 0.1);
+        --k-gold-ink: #d4af37;
+        --k-mark: #d4af37;
+        --k-shadow:
+            0 1px 0 rgb(255 255 255 / 0.04) inset, 0 32px 64px -32px rgb(0 0 0);
+
+        /* shadcn tokens, so the shared components pick up the brand here. */
+        --color-background: var(--k-canvas);
+        --color-foreground: var(--k-ink);
+        --color-muted: var(--k-raised);
+        --color-muted-foreground: var(--k-ink-soft);
+        --color-primary: #d4af37;
+        --color-primary-foreground: #0b0b0b;
+        --color-secondary: var(--k-raised);
+        --color-secondary-foreground: var(--k-ink);
+        --color-accent: var(--k-raised);
+        --color-accent-foreground: var(--k-ink);
+        --color-border: var(--k-line);
+        --color-input: var(--k-line);
+        --color-ring: var(--k-gold-ink);
+
+        color-scheme: dark;
+        background-color: var(--k-canvas);
+        color: var(--k-ink);
+        font-family: var(--font-landing);
+    }
+
+    html[data-landing-theme='light'] .landing {
+        --k-canvas: #ffffff;
+        --k-panel: #f7f7f7;
+        --k-raised: #ffffff;
+        --k-ink: #0b0b0b;
+        --k-ink-soft: #585858;
+        --k-line: rgb(11 11 11 / 0.13);
+        --k-track: rgb(11 11 11 / 0.09);
+        /* #D4AF37 on white is about 2:1, so text and marks use darker golds. */
+        --k-gold-ink: #765a0b;
+        --k-mark: #a07b16;
+        --k-mark-shade: 50%;
+        --k-text-shade: 55%;
+        --k-shadow: 0 24px 48px -28px rgb(11 11 11 / 0.28);
+        color-scheme: light;
+    }
+
+    .landing :where(h1, h2, h3) {
+        text-wrap: balance;
+    }
+
+    .landing :where(p, li) {
+        text-wrap: pretty;
+    }
+
+    .landing :where(a, button, [tabindex]):focus-visible {
+        outline: 2px solid var(--k-gold-ink);
+        outline-offset: 3px;
+    }
+
+    .landing ::selection {
+        background: #d4af37;
+        color: #0b0b0b;
+    }
+
+    html:has(.landing) {
+        background-color: #0b0b0b !important;
+        color-scheme: dark !important;
+        scroll-padding-top: 5.5rem;
+    }
+
+    html[data-landing-theme='light']:has(.landing) {
+        background-color: #ffffff !important;
+        color-scheme: light !important;
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        html:has(.landing) {
+            scroll-behavior: smooth;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .landing *,
+        .landing *::before,
+        .landing *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+        }
+    }
+}
+
+/* The hero picture draws itself once. Without motion it is simply there. */
+@media (prefers-reduced-motion: no-preference) {
+    .month-brain-fold {
+        stroke-dasharray: 1;
+        animation: month-brain-draw 900ms cubic-bezier(0.22, 1, 0.36, 1)
+            backwards;
+    }
+
+    .month-brain-day {
+        animation: month-brain-appear 500ms ease-out backwards;
+    }
+}
+
+@keyframes month-brain-draw {
+    from {
+        stroke-dashoffset: 1;
+    }
+}
+
+@keyframes month-brain-appear {
+    from {
+        opacity: 0;
+    }
+}

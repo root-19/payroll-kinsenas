@@ -1,0 +1,12 @@
+{
+    "name": "Kinsena",
+    "title": "Kinsena | Payroll & HR Management Software for Philippine Businesses",
+    "description": "Modern payroll and HR management for Philippine businesses: automated payroll, attendance, leave, SSS, PhilHealth, Pag-IBIG and withholding tax, employee self-service and AI-assisted HR.",
+    "shortDescription": "Payroll and HR software for Philippine businesses that pay twice a month.",
+    "contactEmail": "hello@kinsena.example",
+    "social": {
+        "facebook": "https://www.facebook.com/",
+        "linkedin": "https://www.linkedin.com/",
+        "github": "https://github.com/"
+    }
+}

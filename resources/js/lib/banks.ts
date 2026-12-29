@@ -1,0 +1,23 @@
+/** Choices for the bank field. Any other name can be typed in. */
+export const BANKS = [
+    'Asia United Bank (AUB)',
+    'Bank of Commerce',
+    'BDO Unibank',
+    'BPI',
+    'China Bank',
+    'CIMB Bank Philippines',
+    'Development Bank of the Philippines (DBP)',
+    'EastWest Bank',
+    'GCash',
+    'GoTyme Bank',
+    'Land Bank of the Philippines',
+    'Maya',
+    'Maybank Philippines',
+    'Metrobank',
+    'Philippine National Bank (PNB)',
+    'PSBank',
+    'RCBC',
+    'Security Bank',
+    'ShopeePay',
+    'UnionBank',
+];

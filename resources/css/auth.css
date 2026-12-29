@@ -1,0 +1,73 @@
+/*
+ * Auth pages. The layout also carries .landing, which supplies the Kinsena
+ * colours, gold gradient and light/dark switch (see landing.css). These rules
+ * size the shared form controls for every auth page in one place.
+ */
+@layer base {
+    .landing.auth {
+        --auth-error: #ff8a80;
+        --auth-success: #6fcf97;
+        --auth-underline: rgb(255 255 255 / 0.4);
+
+        /* Field borders need more contrast than decorative lines. */
+        --color-input: rgb(255 255 255 / 0.38);
+        --color-destructive: var(--auth-error);
+
+        /*
+         * The app's .dark class does not follow the landing theme, so both
+         * halves of pairs like "text-red-600 dark:text-red-400" get one value.
+         */
+        --color-red-600: var(--auth-error);
+        --color-red-400: var(--auth-error);
+        --color-green-600: var(--auth-success);
+        --color-neutral-300: var(--auth-underline);
+        --color-neutral-500: var(--auth-underline);
+    }
+
+    html[data-landing-theme='light'] .landing.auth {
+        --auth-error: #b42318;
+        --auth-success: #1a7340;
+        --auth-underline: rgb(11 11 11 / 0.4);
+        --color-input: rgb(11 11 11 / 0.48);
+    }
+
+    .auth input:-webkit-autofill {
+        -webkit-text-fill-color: var(--k-ink);
+        box-shadow: 0 0 0 100px var(--k-raised) inset;
+        caret-color: var(--k-ink);
+    }
+}
+
+@layer utilities {
+    .auth [data-slot='input'] {
+        height: 3rem;
+        padding-inline: 1rem;
+        border-radius: 0.75rem;
+        font-size: 1rem;
+    }
+
+    .auth [data-slot='input'].pr-10 {
+        padding-right: 3rem;
+    }
+
+    .auth [data-slot='button'] {
+        height: 3rem;
+        border-radius: 9999px;
+        font-size: 0.9375rem;
+        font-weight: 600;
+    }
+
+    .auth [data-slot='button'].bg-primary {
+        @apply gold-fill;
+    }
+
+    .auth [data-slot='button']:focus-visible {
+        outline: 2px solid var(--k-gold-ink);
+        outline-offset: 3px;
+    }
+
+    .auth [data-slot='checkbox'] {
+        width: 1.125rem;
+        height: 1.125rem;
+    }
+}
