@@ -9,6 +9,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\BankRecon\StatementMappingRequest;
 use App\Http\Requests\BankRecon\StatementUploadRequest;
 use App\Models\BankImportPreset;
+use App\Models\BankReceipt;
 use App\Models\BankStatement;
 use App\Models\Company;
 use App\Support\Audit\Audit;
@@ -175,6 +176,10 @@ class BankStatementController extends Controller
     public function destroy(BankStatement $bankStatement): RedirectResponse
     {
         DB::transaction(function () use ($bankStatement): void {
+            // One by one, so that each picture is deleted from the disk too,
+            // once the transaction is through.
+            BankReceipt::query()->whereIn('bank_transaction_id', $bankStatement->transactions()->select('id'))
+                ->lazyById()->each(fn (BankReceipt $receipt) => $receipt->delete());
             $bankStatement->delete();
 
             Audit::record(

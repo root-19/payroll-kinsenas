@@ -16,6 +16,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Http\Response as HttpResponse;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Validator;
 use Inertia\Inertia;
@@ -41,7 +42,7 @@ class BankTransactionController extends Controller
             ->when($filters['status'] !== null, fn ($query) => $query->where('status', $filters['status']))
             // Digits can be an amount or part of a reference. The amounts come first.
             ->when($amount !== null, fn ($query) => $query->orderByRaw('case when debit = ? or credit = ? then 0 else 1 end', [$amount, $amount]))
-            ->with('duplicateOf')->withExists('repeats')
+            ->with(['duplicateOf', 'receipts'])->withExists('repeats')
             // Both downwards, so that the index on the date can be used.
             ->orderByDesc('transaction_date')->orderByDesc('id');
         $transactions = $query->paginate(self::ROWS)->withQueryString();
@@ -69,6 +70,7 @@ class BankTransactionController extends Controller
                 'changed_at' => self::changedAt($transaction),
                 'duplicate_of' => $transaction->duplicateOf === null ? null : self::earlier($transaction->duplicateOf),
                 'is_repeated' => (bool) $transaction->repeats_exists,
+                'receipts' => BankReceiptController::receipts($transaction),
             ]),
             'summary' => $this->summary($company, $filters),
             'flaggedCount' => $this->matching($company, [...$filters, 'flagged' => null])->whereNotNull('duplicate_of_id')->count(),
@@ -138,46 +140,23 @@ class BankTransactionController extends Controller
     /**
      * Change the status or the remarks of one line, from its row.
      */
-    public function update(TransactionUpdateRequest $request, BankTransaction $bankTransaction): RedirectResponse
+    public function update(TransactionUpdateRequest $request, BankTransaction $bankTransaction): RedirectResponse|HttpResponse
     {
         $input = $request->validated();
         $user = $request->user();
-        $old = ['status' => $bankTransaction->status, 'remarks' => $bankTransaction->remarks];
-
-        if (array_key_exists('remarks', $input)) {
-            $remarks = trim((string) $input['remarks']);
-            $bankTransaction->remarks = $remarks === '' ? null : $remarks;
-        }
-
-        if (isset($input['status']) && $bankTransaction->status->value !== $input['status']) {
-            $bankTransaction->fill([
-                'status' => $input['status'],
-                'status_changed_by' => $request->user()->id,
-                'status_changed_by_name' => $request->user()->name,
-                'status_changed_at' => now(),
-            ]);
-        }
 
         // The change and its entry in the history are saved together.
-        DB::transaction(function () use ($bankTransaction, $old, $user): void {
+        DB::transaction(function () use ($bankTransaction, $input, $user): void {
+            if (array_key_exists('remarks', $input)) {
+                $bankTransaction->changeRemarks($input['remarks'], $user);
+            }
+
+            $bankTransaction->changeStatus(BankTransactionStatus::tryFrom((string) ($input['status'] ?? '')), $user);
             $bankTransaction->save();
-
-            if ($bankTransaction->status !== $old['status']) {
-                BankTransactionEvent::record(
-                    $bankTransaction, 'status', "Status changed from {$old['status']->label()} to {$bankTransaction->status->label()}.", $user,
-                );
-            }
-
-            if ($bankTransaction->remarks !== $old['remarks']) {
-                BankTransactionEvent::record($bankTransaction, 'remarks', match (true) {
-                    $old['remarks'] === null => "Remarks set to \"{$bankTransaction->remarks}\".",
-                    $bankTransaction->remarks === null => "Remarks cleared. They were \"{$old['remarks']}\".",
-                    default => "Remarks changed from \"{$old['remarks']}\" to \"{$bankTransaction->remarks}\".",
-                }, $user);
-            }
         });
 
-        return back();
+        // The receipt panel changes a line without loading the list again.
+        return $request->expectsJson() && ! $request->hasHeader('X-Inertia') ? response()->noContent() : back();
     }
 
     /**

@@ -7,11 +7,13 @@ use App\Enums\AuditModule;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Settings\ProfileDeleteRequest;
 use App\Http\Requests\Settings\ProfileUpdateRequest;
+use App\Models\BankReceipt;
 use App\Models\User;
 use App\Support\Audit\Audit;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Inertia;
 use Inertia\Response;
 
@@ -72,7 +74,10 @@ class ProfileController extends Controller
         // Nobody can run the company once its last user is gone. The logins of
         // its employees are deleted with it.
         if ($company !== null && $company->users()->get()->every(fn (User $other) => $other->isEmployee())) {
+            $receipts = BankReceipt::pathsOf($company);
             $company->delete();
+            // The rows went with the company; their pictures are files.
+            Storage::disk(BankReceipt::DISK)->delete($receipts);
         }
 
         $request->session()->invalidate();

@@ -20,7 +20,7 @@ class EnsureBankReconTables
     public function handle(Request $request, Closure $next): Response
     {
         // The column of the latest migration.
-        return Schema::hasColumn('bank_import_presets', 'headers')
+        return Schema::hasColumn('bank_transactions', 'description_match')
             ? $next($request)
             : Inertia::render('bank-recon/not-ready')->toResponse($request);
     }

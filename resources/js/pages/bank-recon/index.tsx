@@ -2,11 +2,13 @@ import { Head, Link, router } from '@inertiajs/react';
 import {
     ChevronLeft,
     ChevronRight,
+    ImageUp,
+    Paperclip,
     Search,
     TriangleAlert,
     Upload,
 } from 'lucide-react';
-import { useState } from 'react';
+import { lazy, Suspense, useState } from 'react';
 import { toast } from 'sonner';
 import { EmptyState } from '@/components/data/empty-state';
 import { SelectInput } from '@/components/data/field';
@@ -30,8 +32,13 @@ import { Spinner } from '@/components/ui/spinner';
 import type { ListState } from '@/hooks/use-list-state';
 import { useListState } from '@/hooks/use-list-state';
 import { formatRange, formatShortDate } from '@/lib/dates';
+import { RECEIPT_TEXT } from '@/lib/receipt-messages';
 import { cn } from '@/lib/utils';
 import { index } from '@/routes/bank-recon';
+import {
+    destroy as removeReceipt,
+    store as attachReceipt,
+} from '@/routes/bank-recon/receipts';
 import { index as statementsPage } from '@/routes/bank-recon/statements';
 import { history, update } from '@/routes/bank-recon/transactions';
 import type { ListFilters, Paginated, SelectOption } from '@/types';
@@ -59,6 +66,8 @@ type Row = {
     duplicate_of: Earlier | null;
     /** True when a later line came with the reference number of this one. */
     is_repeated: boolean;
+    /** Receipt pictures attached to the line as proof. */
+    receipts: { id: number; url: string; by: string; at: string | null }[];
 };
 
 type Earlier = {
@@ -152,6 +161,13 @@ const reload = {
     only: ['transactions', 'summary', 'flaggedCount'],
 };
 
+/** Loaded on the first click: the reader is heavy and not always needed. */
+const ReceiptPanel = lazy(
+    () => import('@/components/bank-recon/receipt-panel'),
+);
+
+const isPicture = (file: File): boolean => file.type.startsWith('image/');
+
 export default function BankRecon({
     transactions,
     summary,
@@ -164,6 +180,8 @@ export default function BankRecon({
     filters,
 }: Props) {
     const list = useListState(filters);
+    // The pictures the receipt panel opens with, or null while it is closed.
+    const [pictures, setPictures] = useState<File[] | null>(null);
 
     return (
         <>
@@ -172,12 +190,34 @@ export default function BankRecon({
                 title="Bank Record"
                 description="Find a bank transaction by its reference number or amount, mark it Used or Done, and write who it was from in Remarks."
                 actions={
-                    <Button asChild>
-                        <Link href={statementsPage()}>
-                            <Upload />
-                            Upload bank statement
-                        </Link>
-                    </Button>
+                    <>
+                        {hasTransactions && (
+                            <Button
+                                type="button"
+                                variant="outline"
+                                aria-label="Upload receipt pictures"
+                                title="Upload receipt pictures"
+                                onClick={() => setPictures([])}
+                            >
+                                <ImageUp />
+                                <span className="max-sm:hidden">
+                                    Upload receipt pictures
+                                </span>
+                            </Button>
+                        )}
+                        <Button asChild>
+                            <Link
+                                href={statementsPage()}
+                                aria-label="Upload bank statement"
+                                title="Upload bank statement"
+                            >
+                                <Upload />
+                                <span className="max-sm:hidden">
+                                    Upload bank statement
+                                </span>
+                            </Link>
+                        </Button>
+                    </>
                 }
             >
                 {hasTransactions ? (
@@ -289,6 +329,7 @@ export default function BankRecon({
                                     rows={transactions.data}
                                     showAccount={accounts.length > 1}
                                     loading={list.loading}
+                                    onPictures={setPictures}
                                 />
                                 <Pages records={transactions} list={list} />
                             </>
@@ -311,6 +352,17 @@ export default function BankRecon({
                     </EmptyState>
                 )}
             </Page>
+            {pictures && (
+                <Suspense fallback={null}>
+                    <ReceiptPanel
+                        files={pictures}
+                        onClose={() => {
+                            setPictures(null);
+                            router.reload({ only: reload.only });
+                        }}
+                    />
+                </Suspense>
+            )}
         </>
     );
 }
@@ -558,15 +610,33 @@ function Transactions({
     rows,
     showAccount,
     loading,
+    onPictures,
 }: {
     rows: Row[];
     showAccount: boolean;
     loading: boolean;
+    /** Receipt pictures dropped on the table open the panel. */
+    onPictures: (files: File[]) => void;
 }) {
     const heading = 'px-3 py-2 font-medium whitespace-nowrap';
 
     return (
-        <div className="overflow-x-auto rounded-lg border bg-card">
+        <div
+            className="overflow-x-auto rounded-lg border bg-card"
+            onDragOver={(event) => {
+                if (event.dataTransfer.types.includes('Files')) {
+                    event.preventDefault();
+                }
+            }}
+            onDrop={(event) => {
+                const dropped = [...event.dataTransfer.files].filter(isPicture);
+
+                if (dropped.length > 0) {
+                    event.preventDefault();
+                    onPictures(dropped);
+                }
+            }}
+        >
             <table
                 aria-label="Bank transactions"
                 aria-busy={loading}
@@ -746,10 +816,216 @@ function TransactionRow({
                     <div className="min-w-0 flex-1">
                         <Remarks row={row} />
                     </div>
+                    <RowReceipts row={row} />
                     <History row={row} />
                 </div>
             </td>
         </tr>
+    );
+}
+
+/**
+ * The receipt pictures of a line: look at them, remove one, or attach one by
+ * hand without having it read.
+ */
+function RowReceipts({ row }: { row: Row }) {
+    const [busy, setBusy] = useState(false);
+    // A picture that was read and does not clearly belong to this line.
+    const [doubt, setDoubt] = useState<{
+        image: File;
+        /** The numbers on the picture, or null when it could not be read. */
+        read: string[] | null;
+    } | null>(null);
+    const count = row.receipts.length;
+    const name = row.reference ?? row.description ?? 'this transaction';
+    const options = {
+        ...reload,
+        onStart: () => setBusy(true),
+        onFinish: () => setBusy(false),
+    };
+
+    const attach = (image: File) => {
+        setDoubt(null);
+        router.post(
+            attachReceipt.url(row.id),
+            { image },
+            {
+                ...options,
+                forceFormData: true,
+                onError: (errors) =>
+                    toast.error(
+                        errors.image ?? 'The picture was not attached.',
+                    ),
+            },
+        );
+    };
+
+    /** Read the picture first: it is attached at once only when it fits. */
+    const choose = async (image: File) => {
+        setBusy(true);
+        setDoubt(null);
+
+        try {
+            const [{ readPicture }, { readReceiptText, readingFitsLine }] =
+                await Promise.all([
+                    import('@/lib/receipt-ocr'),
+                    import('@/lib/receipt-text'),
+                ]);
+            const { references } = readReceiptText(await readPicture(image));
+
+            if (readingFitsLine(references, row.reference, row.description)) {
+                attach(image);
+            } else {
+                setDoubt({
+                    image,
+                    read: references.length > 0 ? references : null,
+                });
+                setBusy(false);
+            }
+        } catch {
+            setDoubt({ image, read: null });
+            setBusy(false);
+        }
+    };
+
+    return (
+        <Dialog>
+            <DialogTrigger asChild>
+                <Button
+                    type="button"
+                    variant="ghost"
+                    size="sm"
+                    className={cn(
+                        'h-7 gap-1 px-1.5 text-xs text-muted-foreground',
+                        count > 0 && 'text-gold-ink',
+                    )}
+                    aria-label={
+                        count > 0
+                            ? `${count} receipt ${count === 1 ? 'picture' : 'pictures'} of ${name}`
+                            : `Attach receipt picture to ${name}`
+                    }
+                    title={
+                        count > 0
+                            ? 'Receipt pictures'
+                            : 'Attach receipt picture'
+                    }
+                >
+                    <Paperclip className="size-3.5" />
+                    {count > 0 && count}
+                </Button>
+            </DialogTrigger>
+            <DialogContent className="max-h-[85svh] overflow-y-auto">
+                <DialogHeader className="pr-6 text-left">
+                    <DialogTitle className="leading-snug wrap-anywhere">
+                        Receipt pictures of {name}
+                    </DialogTitle>
+                    <DialogDescription>
+                        {count === 0
+                            ? 'None yet. A picture attached here is kept with the line as proof. It does not change the status.'
+                            : 'Kept with the line as proof. Removing one does not change the status.'}
+                    </DialogDescription>
+                </DialogHeader>
+                {row.receipts.map((receipt) => (
+                    <figure key={receipt.id} className="grid gap-2">
+                        <a href={receipt.url} target="_blank" rel="noreferrer">
+                            <img
+                                src={receipt.url}
+                                alt={`Receipt picture added by ${receipt.by}`}
+                                className="max-h-[60svh] w-full rounded border object-contain"
+                            />
+                        </a>
+                        <figcaption className="flex flex-wrap items-center justify-between gap-2 text-sm text-muted-foreground">
+                            Added by {receipt.by}
+                            {receipt.at && `, ${receipt.at}`}
+                            <Button
+                                type="button"
+                                variant="outline"
+                                size="sm"
+                                disabled={busy}
+                                onClick={() =>
+                                    router.delete(
+                                        removeReceipt.url(receipt.id),
+                                        options,
+                                    )
+                                }
+                            >
+                                Remove
+                            </Button>
+                        </figcaption>
+                    </figure>
+                ))}
+                <label className="grid gap-1.5 text-sm font-medium">
+                    Attach receipt picture
+                    <Input
+                        type="file"
+                        accept="image/png,image/jpeg,image/webp"
+                        disabled={busy}
+                        className="cursor-pointer font-normal file:mr-3 file:cursor-pointer"
+                        onChange={(event) => {
+                            const image = event.target.files?.[0];
+                            event.target.value = '';
+
+                            if (image) {
+                                void choose(image);
+                            }
+                        }}
+                    />
+                    <span className="flex items-center gap-2 font-normal text-muted-foreground">
+                        {busy && <Spinner />}
+                        {busy
+                            ? 'Reading the picture'
+                            : 'PNG, JPG or WEBP, up to 5 MB. The picture is read first, to check that it belongs to this line.'}
+                    </span>
+                </label>
+                {doubt && (
+                    <div
+                        role="alert"
+                        className="grid gap-2 rounded-md border-2 border-gold-ink bg-primary/10 p-3 text-sm"
+                    >
+                        <p className="font-medium">
+                            {doubt.read
+                                ? RECEIPT_TEXT.otherLine
+                                : RECEIPT_TEXT.unreadOnRow}
+                        </p>
+                        {doubt.read && (
+                            <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1">
+                                <dt className="text-muted-foreground">
+                                    On the picture
+                                </dt>
+                                <dd className="wrap-anywhere">
+                                    {doubt.read.join(', ')}
+                                </dd>
+                                <dt className="text-muted-foreground">
+                                    On this line
+                                </dt>
+                                <dd className="wrap-anywhere">
+                                    {[row.reference, row.description]
+                                        .filter(Boolean)
+                                        .join(', ') || 'No reference'}
+                                </dd>
+                            </dl>
+                        )}
+                        <div className="flex flex-wrap gap-2">
+                            <Button
+                                type="button"
+                                size="sm"
+                                onClick={() => attach(doubt.image)}
+                            >
+                                {doubt.read ? 'Attach anyway' : 'Attach'}
+                            </Button>
+                            <Button
+                                type="button"
+                                size="sm"
+                                variant="outline"
+                                onClick={() => setDoubt(null)}
+                            >
+                                Cancel
+                            </Button>
+                        </div>
+                    </div>
+                )}
+            </DialogContent>
+        </Dialog>
     );
 }
 

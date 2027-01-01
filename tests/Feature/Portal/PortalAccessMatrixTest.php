@@ -7,6 +7,7 @@ use App\Enums\LoanType;
 use App\Enums\PayItemKind;
 use App\Enums\TaxTreatment;
 use App\Http\Middleware\EnsurePortalEmployee;
+use App\Models\BankReceipt;
 use App\Models\BankStatement;
 use App\Models\BankTransaction;
 use App\Models\Department;
@@ -214,7 +215,13 @@ class PortalAccessMatrixTest extends PortalTestCase
         ]);
         $line->save();
 
-        return ['bankStatement' => $statement->id, 'bankTransaction' => $line->id];
+        $receipt = (new BankReceipt)->forceFill([
+            'company_id' => $this->company->id, 'bank_transaction_id' => $line->id, 'path' => 'bank-receipts/x.png',
+            'file_hash' => str_repeat('a', 64), 'mime_type' => 'image/png', 'size' => 1, 'uploaded_by_name' => 'Owner',
+        ]);
+        $receipt->save();
+
+        return ['bankStatement' => $statement->id, 'bankTransaction' => $line->id, 'bankReceipt' => $receipt->id];
     }
 
     /**

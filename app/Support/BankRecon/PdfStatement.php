@@ -92,7 +92,7 @@ final class PdfStatement
 
     /**
      * The reference number, only where the description holds it in a way that
-     * cannot be mistaken: "IBTD 000013210214" is a transfer from another bank
+     * cannot be mistaken: "IBTD 000045670123" is a transfer from another bank
      * with that number. Nothing is made up for the other descriptions.
      */
     public static function reference(string $description): string

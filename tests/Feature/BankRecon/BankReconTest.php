@@ -478,6 +478,9 @@ class BankReconTest extends CompanyTestCase
         ]);
         $this->assertSame('Reference number 026300117788 filled in from export.csv, uploaded later.', $this->history($marked)[0]);
 
+        // A reference that a CSV fills in is checked like that of a new line.
+        $this->assertNull($marked->duplicate_of_id);
+
         // Both files once more: everything is known now.
         $this->upload(self::export(), '');
         $this->post(route('bank-recon.statements.import'), self::EXPORT_MAPPING)
@@ -503,6 +506,28 @@ class BankReconTest extends CompanyTestCase
         $this->upload(self::pdf($more), 'Second account', 'more.pdf');
         $this->post(route('bank-recon.statements.import'), self::MAPPING)
             ->assertInertiaFlash('toast.message', '1 line added. 2 skipped as already uploaded (0 already Used or Done). 0 flagged as Duplicate reference.');
+    }
+
+    public function test_a_reference_filled_in_from_a_csv_is_checked_for_a_duplicate(): void
+    {
+        // Another account already has a line with the reference that the PDF does not print.
+        $header = "Posting Date,Reference No.,Description,Debit,Credit,Running Balance\n";
+        $this->import($header."12/20/2026,026300117788,TRANSFER,,900.00,\n", [...self::MAPPING, 'header_row' => 1], 'Other bank');
+        $earlier = BankTransaction::query()->sole();
+
+        $this->upload(self::pdf(), '', 'activities.pdf');
+        $this->post(route('bank-recon.statements.import'), self::MAPPING);
+        $this->assertSame(0, BankTransaction::query()->whereNotNull('duplicate_of_id')->count());
+
+        $this->upload(self::export(), '', 'export.csv');
+        $this->post(route('bank-recon.statements.import'), self::EXPORT_MAPPING);
+
+        $filled = BankTransaction::query()->where('reference', '026300117788')->where('account_label', 'Account ****3456')->sole();
+        $this->assertSame([$earlier->id, 1], [$filled->duplicate_of_id, BankTransaction::query()->whereNotNull('duplicate_of_id')->count()]);
+        $this->assertSame([
+            'Flagged as Duplicate reference: the line of 2026-12-20 in Other bank already has this reference number.',
+            'Reference number 026300117788 filled in from export.csv, uploaded later.',
+        ], array_slice($this->history($filled), 0, 2));
     }
 
     public function test_a_later_upload_keeps_what_was_marked_and_flags_a_known_reference(): void

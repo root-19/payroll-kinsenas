@@ -114,7 +114,7 @@ final class StatementImport
             $held = $this->takeHeld($row);
 
             if ($held !== null && $held['fill']) {
-                $this->fillReference($held['id'], $row);
+                $flagged += $this->fillReference($held['id'], $row);
                 $matched++;
 
                 continue;
@@ -138,7 +138,9 @@ final class StatementImport
                 'transaction_date' => $row['date'],
                 'reference' => $row['reference'],
                 'reference_key' => BankTransaction::referenceKey($row['reference']),
+                'reference_match' => BankTransaction::matchKey($row['reference']),
                 'description' => $row['description'],
+                'description_match' => BankTransaction::descriptionKey($row['description']),
                 'counterparty' => $row['counterparty'],
                 'debit' => $row['debit'],
                 'credit' => $row['credit'],
@@ -343,16 +345,20 @@ final class StatementImport
 
     /**
      * Give the line of a PDF the reference number that this file has for it.
-     * Its status and remarks stay.
+     * Its status and remarks stay. Now that the reference is known, it is
+     * checked like that of a new line: the later of two lines with the same
+     * reference is flagged.
      *
      * @param  array{reference: string|null, counterparty: string|null}  $row
+     * @return int The number of lines flagged
      */
-    private function fillReference(int $id, array $row): void
+    private function fillReference(int $id, array $row): int
     {
         $line = $this->company->hasMany(BankTransaction::class)->findOrFail($id);
         $line->forceFill([
             'reference' => $row['reference'],
             'reference_key' => BankTransaction::referenceKey($row['reference']),
+            'reference_match' => BankTransaction::matchKey($row['reference']),
             'counterparty' => $row['counterparty'] ?? $line->counterparty,
             'source' => $this->source,
         ])->save();
@@ -360,6 +366,27 @@ final class StatementImport
         BankTransactionEvent::record(
             $line, 'reference_filled', "Reference number {$row['reference']} filled in from {$this->fileName}, uploaded later.", $this->user,
         );
+
+        $same = $this->company->hasMany(BankTransaction::class)
+            ->where('reference_key', $line->reference_key)->whereKeyNot($line->id)->orderBy('id')->get();
+        $flagged = 0;
+
+        foreach ($same as $other) {
+            // The earliest of them is the one the others point at.
+            [$first, $later] = $other->id < $line->id ? [$other, $line] : [$line, $other];
+
+            if ($later->duplicate_of_id === null && $first->duplicate_of_id === null) {
+                $later->forceFill(['duplicate_of_id' => $first->id])->save();
+                BankTransactionEvent::record(
+                    $later, 'flagged',
+                    'Flagged as Duplicate reference: the line of '.substr($first->transaction_date, 0, 10)." in {$first->account_label} already has this reference number.",
+                    $this->user,
+                );
+                $flagged++;
+            }
+        }
+
+        return $flagged;
     }
 
     /**
