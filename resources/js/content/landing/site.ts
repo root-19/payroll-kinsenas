@@ -1,13 +1,12 @@
 import siteConfig from './site.json';
 
 /**
- * Brand, contact and social links. The values live in site.json because the
- * Blade head partial (resources/views/partials/landing-head.blade.php) reads
- * the same file.
+ * Brand and contact details. The values live in site.json because the Blade
+ * head partial (resources/views/partials/landing-head.blade.php) reads the
+ * same file.
  *
- * PLACEHOLDERS to replace before launch: contactEmail uses the reserved
- * .example domain, and the social links point at each network's home
- * page rather than a real Kinsena profile.
+ * PLACEHOLDER to replace before launch: contactEmail uses the reserved
+ * .example domain.
  */
 export const site = siteConfig;
 
@@ -18,9 +17,7 @@ export const contactHref = mailto(site.contactEmail, 'Kinsena enquiry');
 
 export const navigation = [
     { label: 'Features', hash: '#features' },
-    { label: 'Solutions', hash: '#solutions' },
+    { label: 'How it works', hash: '#how-it-works' },
     { label: 'Pricing', hash: '#pricing' },
-    { label: 'Resources', hash: '#resources' },
-    { label: 'About', hash: '#about' },
-    { label: 'Contact', hash: '#contact' },
+    { label: 'FAQ', hash: '#faq' },
 ] as const;

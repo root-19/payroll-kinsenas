@@ -12,6 +12,7 @@ enum AuditModule: string
     case Payroll = 'payroll';
     case Reports = 'reports';
     case Portal = 'portal';
+    case BankRecon = 'bank_recon';
     case AuditLogs = 'audit_logs';
 
     public function label(): string
@@ -20,6 +21,7 @@ enum AuditModule: string
             self::Account => 'Sign-in and security',
             self::Company => 'Company setup',
             self::Portal => 'Employee portal',
+            self::BankRecon => 'Bank record',
             self::AuditLogs => 'Audit logs',
             default => ucfirst($this->value),
         };

@@ -16,17 +16,17 @@ const marks = [6, 10, 14, 18, 22];
 const shifts: Shift[] = [
     {
         name: 'Ramon Dizon',
-        source: 'Biometric',
+        source: 'At a work site',
         start: 6,
         end: 14,
         overtime: 2,
     },
-    { name: 'Noel Bautista', source: 'GPS', start: 7, end: 16 },
-    { name: 'Grace Uy', source: 'Biometric', start: 8, end: 17 },
-    { name: 'Tess Aquino', source: 'Face', start: 9, end: 18 },
+    { name: 'Noel Bautista', source: 'At a work site', start: 7, end: 16 },
+    { name: 'Grace Uy', source: 'Office network', start: 8, end: 17 },
+    { name: 'Tess Aquino', source: 'Office network', start: 9, end: 18 },
     {
         name: 'Liza Manalo',
-        source: 'Biometric',
+        source: 'Daily sheet',
         start: 13,
         end: 21,
         overtime: 1,
@@ -43,7 +43,7 @@ export function ShiftBoard() {
     return (
         <figure className="rounded-3xl border border-line bg-panel p-5 shadow-soft sm:p-7">
             <figcaption className="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2">
-                <span className="font-semibold">Today&apos;s shifts</span>
+                <span className="font-semibold">Today, sample data</span>
                 <span className="flex gap-4 text-[13px] text-ink-soft">
                     <span className="flex items-center gap-1.5">
                         <span className="size-2.5 rounded-[3px] bg-ink/30" />

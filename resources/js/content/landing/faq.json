@@ -1,31 +1,35 @@
 [
     {
         "question": "How is payroll calculated?",
-        "answer": "Kinsena starts from basic pay, adds approved overtime and allowances, and subtracts absences to get gross pay. It then deducts the employee share of SSS, PhilHealth and Pag-IBIG, applies the monthly BIR withholding table to what is left, and takes off any loan deductions. You see every line in the payroll preview before you lock the run."
+        "answer": "Kinsena takes each employee's rate and the attendance for the cut-off: days worked, lates, undertime, approved overtime, holidays and paid leave. It adds allowances and bonuses, then takes off SSS, PhilHealth, Pag-IBIG, withholding tax and loan payments. You can open every payslip and read each line before you approve the run."
     },
     {
-        "question": "Is it BIR compliant?",
-        "answer": "Kinsena is designed around BIR rules: it applies the withholding tax table in effect since January 2023 and prepares the figures for BIR Form 2316. Kinsena does not claim any BIR accreditation, and your company remains responsible for reviewing and filing its returns."
+        "question": "Which pay schedules can I use?",
+        "answer": "Twice a month, once a month or every week. You set the schedule once, and Kinsena lists the cut-offs and paydays that follow from it. A payday that lands on a weekend or non-working holiday can move to the working day before."
     },
     {
-        "question": "Can it compute SSS automatically?",
-        "answer": "Yes. The salary is matched to its monthly salary credit, from ₱5,000 to ₱35,000, and the 5% employee share is deducted. The 10% employer share is worked out separately, because it never comes out of the employee's pay."
+        "question": "Does Kinsena file with SSS, PhilHealth, Pag-IBIG or the BIR?",
+        "answer": "No. Kinsena computes the amounts and gives you a monthly contributions report for SSS, PhilHealth, Pag-IBIG and withholding tax, which you can export to PDF, Excel or CSV. You still file and pay through each agency's own system. Kinsena holds no BIR accreditation, and your company stays responsible for checking what it files."
     },
     {
-        "question": "Does it support PhilHealth?",
-        "answer": "Yes. The 5% premium is split equally between employer and employee, with the ₱10,000 income floor and ₱100,000 ceiling applied for you."
+        "question": "How does it compute SSS?",
+        "answer": "The pay is matched to its monthly salary credit, from ₱5,000 to ₱35,000, and the 5% employee share is deducted. The 10% employer share is worked out separately, because it never comes out of the employee's pay. The payslip shows both."
     },
     {
-        "question": "Does it support Pag-IBIG?",
-        "answer": "Yes. The employee share is 2% of monthly pay up to the ₱10,000 maximum fund salary, so most employees contribute ₱200 a month."
+        "question": "What about PhilHealth and Pag-IBIG?",
+        "answer": "PhilHealth is 5% of basic pay, split equally between employer and employee, with the ₱10,000 floor and ₱100,000 ceiling applied. The Pag-IBIG employee share is 2% of pay up to ₱10,000, so most employees contribute ₱200 a month."
     },
     {
-        "question": "Can employees access payslips?",
-        "answer": "Yes. Each employee signs in to their own account to view payslips, file leave, check attendance and download tax forms. They only see their own records."
+        "question": "Can employees see their own payslips?",
+        "answer": "Yes. You invite each employee by email and they set their own password. In the portal they can open and download payslips, file leave, and check their attendance and leave balance. They only see their own records, and a payslip appears only after you approve the payroll."
     },
     {
-        "question": "Can it integrate with biometrics?",
-        "answer": "Biometric integration is part of the timekeeping module, alongside GPS attendance and face recognition. Email us your device model and we will confirm whether it can connect."
+        "question": "Does it work with biometric devices?",
+        "answer": "No. Employees time in and out from the portal on a phone they register, and confirm with that phone's fingerprint, face or PIN. You can set work sites with a radius, or an office network, and choose to block or flag a time-in from anywhere else. You can also enter attendance yourself in the daily sheet."
+    },
+    {
+        "question": "Does Kinsena send the salaries?",
+        "answer": "No. Marking a payroll as paid only records it. You send the money through your bank or e-wallet as usual."
     },
     {
         "question": "How does the free trial work?",

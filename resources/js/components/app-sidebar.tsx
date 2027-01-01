@@ -11,10 +11,12 @@ import {
     Clock,
     FileSpreadsheet,
     FileText,
+    FileUp,
     Fingerprint,
     HandCoins,
     Hourglass,
     Inbox,
+    Landmark,
     LayoutGrid,
     MapPin,
     Network,
@@ -45,6 +47,8 @@ import { index as attendanceReports } from '@/routes/attendance/reports';
 import { index as shiftAssignments } from '@/routes/attendance/shifts';
 import { index as timeClockLog } from '@/routes/attendance/time-clock';
 import { index as auditLogs } from '@/routes/audit-logs';
+import { index as bankTransactions } from '@/routes/bank-recon';
+import { index as bankStatements } from '@/routes/bank-recon/statements';
 import { index as departments } from '@/routes/company/departments';
 import { index as holidays } from '@/routes/company/holidays';
 import { index as leaveTypes } from '@/routes/company/leave-types';
@@ -70,6 +74,11 @@ const mainNavItems: NavItem[] = [
     { title: 'Employees', href: employees(), icon: Users },
     { title: 'Reports', href: reports(), icon: FileText },
     { title: 'Audit Logs', href: auditLogs(), icon: ScrollText },
+];
+
+const bankRecordNavItems: NavItem[] = [
+    { title: 'Transactions', href: bankTransactions(), icon: Landmark },
+    { title: 'Upload statement', href: bankStatements(), icon: FileUp },
 ];
 
 const attendanceNavItems: NavItem[] = [
@@ -141,6 +150,7 @@ export function AppSidebar() {
 
             <SidebarContent className="gap-4 pt-2">
                 <NavMain items={mainNavItems} />
+                <NavMain label="Bank Record" items={bankRecordNavItems} />
                 <NavMain label="Attendance" items={attendanceNavItems} />
                 <NavMain label="Leave" items={leaveNavItems(pendingLeave)} />
                 <NavMain label="Payroll" items={payrollNavItems} />

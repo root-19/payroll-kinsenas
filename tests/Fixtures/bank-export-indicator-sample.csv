@@ -1,0 +1,11 @@
+﻿Account number(BBAN),Account name,Counter party account number,Counter party name,Currency,Amount,Credit/debit indicator,Book date,Transaction type,Transaction group,Transaction reference,Instructed currency,currency exchange rate,Instructed amount,Description,Category,Check number
+009900123456,Kinsena Demo Trading SAVINGS Account,,INTEREST WITHHELD,PHP,1.20,Debit,"Dec 31, 2026",General,Transaction,,PHP,,1.20,INTEREST WITHHELD,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,INTEREST PAY SYS-GEN,PHP,6.00,Credit,"Dec 31, 2026",General,Transaction,,PHP,,6.00,INTEREST PAY SYS-GEN,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,Sent to ****7788,PHP,4200.00,Debit,"Dec 29, 2026",General,Transaction,026300117788,PHP,,4200.00,PC-NDBMOB-20261229-00117788 DBFT,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,Received from Other Bank,PHP,1000.00,Credit,"Dec 29, 2026",General,Transaction,DEMOPHM2XXXB000000045670123,PHP,,1000.00,IBTD 000045670123,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,Received from Other Bank,PHP,2500.00,Credit,"Dec 29, 2026",General,Transaction,DEMOPHM2XXXB000000045670999,PHP,,2500.00,IBTD 000045670999,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,Received from BDO Account,PHP,1500.00,Credit,"Dec 28, 2026",General,Transaction,026300200001,PHP,,1500.00,FT SA-SA DIGIFI POB DBFT,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,Received from BDO Account,PHP,1500.00,Credit,"Dec 28, 2026",General,Transaction,026300200002,PHP,,1500.00,FT SA-SA DIGIFI POB DBFT,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,Received from BDO Account,PHP,3200.00,Credit,"Dec 27, 2026",General,Transaction,026300200003,PHP,,3200.00,FT SA-SA DIGIFI POB DBFT,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,W/D FR SAV ATM/001234 DEMO BRANCH,PHP,5000.00,Debit,"Dec 27, 2026",General,Transaction,,PHP,,5000.00,W/D FR SAV ATM/001234 DEMO BRANCH,,
+009900123456,Kinsena Demo Trading SAVINGS Account,,W/D FR SAV ATM/001234 DEMO BRANCH,PHP,5000.00,Debit,"Dec 27, 2026",General,Transaction,,PHP,,5000.00,W/D FR SAV ATM/001234 DEMO BRANCH,,

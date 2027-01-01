@@ -86,10 +86,18 @@ export function SelectInput({
 }) {
     return (
         <Select value={value} onValueChange={onValueChange} disabled={disabled}>
-            <SelectTrigger className={cn('w-full', className)} {...control}>
+            <SelectTrigger
+                className={cn('w-full min-w-0', className)}
+                {...control}
+            >
                 <SelectValue placeholder={placeholder}>
                     {/* Given here, as Radix sometimes leaves it blank at first. */}
-                    {options.find((option) => option.value === value)?.label}
+                    <span className="block truncate">
+                        {
+                            options.find((option) => option.value === value)
+                                ?.label
+                        }
+                    </span>
                 </SelectValue>
             </SelectTrigger>
             <SelectContent className="max-h-72">

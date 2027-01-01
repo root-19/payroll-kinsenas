@@ -105,7 +105,7 @@ function MobileMenu() {
                     </ul>
                 </nav>
                 <div className="mt-auto flex flex-col gap-4">
-                    <TrialCta label="Get Started" />
+                    <TrialCta />
                     <LoginLink className="py-2 text-center text-base" />
                 </div>
             </SheetContent>
@@ -158,11 +158,7 @@ export function SiteNav() {
                 <div className="ml-auto flex items-center gap-3">
                     <ThemeToggle />
                     <LoginLink className="hidden h-10 items-center px-2 text-[15px] sm:flex" />
-                    <TrialCta
-                        label="Get Started"
-                        compact
-                        className="hidden sm:inline-flex"
-                    />
+                    <TrialCta compact className="hidden sm:inline-flex" />
                     <MobileMenu />
                 </div>
             </Container>

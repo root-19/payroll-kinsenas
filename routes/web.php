@@ -31,6 +31,7 @@ require __DIR__.'/attendance.php';
 require __DIR__.'/leave.php';
 require __DIR__.'/payroll.php';
 require __DIR__.'/reports.php';
+require __DIR__.'/bank-recon.php';
 require __DIR__.'/portal.php';
 require __DIR__.'/audit.php';
 require __DIR__.'/settings.php';

@@ -14,7 +14,7 @@ const columns = [faq.slice(0, half), faq.slice(half)];
 export function Faq() {
     return (
         <section
-            id="resources"
+            id="faq"
             aria-labelledby="faq-heading"
             className="border-t border-line"
         >
@@ -22,7 +22,7 @@ export function Faq() {
                 <div className="xl:flex xl:items-end xl:justify-between">
                     <SectionHeading
                         id="faq-heading"
-                        title="Payroll questions"
+                        title="Questions owners ask first"
                     />
                     <p className="mt-5 text-lg text-ink-soft 2xl:text-xl">
                         For anything else,{' '}
@@ -38,7 +38,6 @@ export function Faq() {
                 <Accordion
                     type="single"
                     collapsible
-                    defaultValue={faq[0].question}
                     className="mt-14 grid gap-x-16 xl:grid-cols-2"
                 >
                     {columns.map((column) => (

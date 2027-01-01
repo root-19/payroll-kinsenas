@@ -7,7 +7,8 @@ import { dashboard, login, register } from '@/routes';
 
 type CtaProps = Omit<ComponentProps<'a'>, 'href'> & {
     href: string;
-    tone?: 'gold' | 'outline';
+    /** `dark` is for the gold band, where a gold button would vanish. */
+    tone?: 'gold' | 'outline' | 'dark';
     compact?: boolean;
 };
 
@@ -27,9 +28,11 @@ export function Cta({
             className={cn(
                 'rounded-full font-semibold transition-[background-color,border-color,transform] duration-200 active:translate-y-px',
                 compact ? 'h-10 px-5' : 'h-12 px-7 text-[15px]',
-                tone === 'gold'
-                    ? 'gold-fill text-[#0b0b0b]'
-                    : 'border border-line bg-transparent text-ink shadow-none hover:border-ink/40 hover:bg-ink/5',
+                tone === 'gold' && 'gold-fill text-[#0b0b0b]',
+                tone === 'outline' &&
+                    'border border-line bg-transparent text-ink shadow-none hover:border-ink/40 hover:bg-ink/5',
+                tone === 'dark' &&
+                    'bg-[#0b0b0b] text-white hover:bg-[#2a2a2a] focus-visible:outline-[#0b0b0b]',
                 className,
             )}
         >
@@ -40,7 +43,7 @@ export function Cta({
 
 /** Sign-up for visitors; the dashboard for people already signed in. */
 export function TrialCta({
-    label = 'Start Free Trial',
+    label = 'Start free',
     ...props
 }: Omit<CtaProps, 'href'> & { label?: string }) {
     const { auth } = usePage().props;
@@ -78,7 +81,7 @@ export function LoginLink({ className }: { className?: string }) {
                 className,
             )}
         >
-            Login
+            Log in
         </a>
     );
 }

@@ -7,18 +7,15 @@ import { Container, SectionHeading } from '../section';
 
 export function Pricing() {
     return (
-        <section
-            id="pricing"
-            aria-labelledby="pricing-heading"
-            className="border-t border-line"
-        >
+        <section id="pricing" aria-labelledby="pricing-heading">
             <Container className="py-24 sm:py-32">
                 <SectionHeading
                     id="pricing-heading"
                     title="Flat monthly pricing"
                 >
                     Every plan computes SSS, PhilHealth, Pag-IBIG and
-                    withholding tax.
+                    withholding tax. A new account starts on Professional, free
+                    for 1 month.
                 </SectionHeading>
                 <Reveal className="mt-14 grid items-stretch gap-5 lg:grid-cols-[1fr_1.12fr_1fr] lg:gap-0">
                     {plans.map((plan, index) => {

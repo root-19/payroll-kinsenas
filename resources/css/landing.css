@@ -238,28 +238,3 @@
         }
     }
 }
-
-/* The hero picture draws itself once. Without motion it is simply there. */
-@media (prefers-reduced-motion: no-preference) {
-    .month-brain-fold {
-        stroke-dasharray: 1;
-        animation: month-brain-draw 900ms cubic-bezier(0.22, 1, 0.36, 1)
-            backwards;
-    }
-
-    .month-brain-day {
-        animation: month-brain-appear 500ms ease-out backwards;
-    }
-}
-
-@keyframes month-brain-draw {
-    from {
-        stroke-dashoffset: 1;
-    }
-}
-
-@keyframes month-brain-appear {
-    from {
-        opacity: 0;
-    }
-}

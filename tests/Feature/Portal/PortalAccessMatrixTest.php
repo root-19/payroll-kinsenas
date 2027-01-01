@@ -7,6 +7,8 @@ use App\Enums\LoanType;
 use App\Enums\PayItemKind;
 use App\Enums\TaxTreatment;
 use App\Http\Middleware\EnsurePortalEmployee;
+use App\Models\BankStatement;
+use App\Models\BankTransaction;
 use App\Models\Department;
 use App\Models\Employee;
 use App\Models\Holiday;
@@ -195,7 +197,24 @@ class PortalAccessMatrixTest extends PortalTestCase
             'report' => 'employees',
             'punch' => 1,
             ...$this->payroll(),
+            ...$this->bankRecord(),
         ];
+    }
+
+    /**
+     * @return array<string, int>
+     */
+    private function bankRecord(): array
+    {
+        $company = ['company_id' => $this->company->id, 'account_label' => 'BDO Savings'];
+        $statement = (new BankStatement)->forceFill([...$company, 'original_filename' => 'soa.csv', 'uploaded_by_name' => 'Owner']);
+        $statement->save();
+        $line = (new BankTransaction)->forceFill([
+            ...$company, 'bank_statement_id' => $statement->id, 'transaction_date' => '2026-05-04', 'credit' => '1500.00', 'raw' => [],
+        ]);
+        $line->save();
+
+        return ['bankStatement' => $statement->id, 'bankTransaction' => $line->id];
     }
 
     /**

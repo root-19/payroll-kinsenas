@@ -1,67 +1,65 @@
 import type { LucideIcon } from 'lucide-react';
 import {
     Baby,
-    BadgeCheck,
-    Banknote,
-    Bell,
-    Boxes,
     CalendarCheck,
     CalendarClock,
     CalendarPlus,
-    Clock,
-    FileDown,
-    FileSignature,
-    FileText,
-    Fingerprint,
-    FolderOpen,
+    ClipboardList,
+    FileSpreadsheet,
+    Gift,
     Hand,
     HandCoins,
     HeartPulse,
+    History,
     House,
-    IdCard,
+    ListChecks,
     LockKeyhole,
+    Mail,
     MapPin,
+    Network,
     Palmtree,
     Percent,
     ReceiptText,
-    ScanFace,
-    ScanSearch,
-    ShieldCheck,
-    Siren,
-    Timer,
-    TrendingUp,
-    UserPen,
-    Workflow,
     Scale,
+    ShieldCheck,
+    Smartphone,
+    Timer,
+    UserPen,
+    Wallet,
 } from 'lucide-react';
 
 export type FeatureItem = { icon: LucideIcon; name: string; detail: string };
 
+/*
+ * Every item below names something the app does today. Check the matching
+ * page before adding one.
+ */
+
 export const payrollFeatures: FeatureItem[] = [
     {
-        icon: Banknote,
-        name: 'Automatic Payroll',
-        detail: 'Pulls in hours, leave and allowances for the cut-off.',
-    },
-    {
         icon: Scale,
-        name: 'Gross & Net Pay',
-        detail: 'Shows basic pay, additions and each deduction.',
+        name: 'Pay worked out from attendance',
+        detail: 'Days worked, lates, undertime, holiday pay, night differential and approved overtime.',
     },
     {
-        icon: ScanSearch,
-        name: 'Payroll Preview',
-        detail: 'Lists every employee’s pay before release.',
+        icon: ListChecks,
+        name: 'A list of what to check',
+        detail: 'A missing time out or overtime still waiting for approval is flagged beside the employee.',
     },
     {
         icon: LockKeyhole,
-        name: 'Payroll Lock',
-        detail: 'Stops edits once a run is approved.',
+        name: 'Draft, approve, paid',
+        detail: 'Approving locks the figures and releases the payslips. Reopening a run asks for a reason.',
+    },
+    {
+        icon: Wallet,
+        name: 'Allowances and bonuses',
+        detail: 'Set them once, taxable or not, and they are added to each payroll they fall in.',
     },
     {
         icon: ReceiptText,
-        name: 'Payslip Generator',
-        detail: 'Creates a payslip for each employee in the locked run.',
+        name: 'Payslips',
+        detail: 'One per employee, with year-to-date totals. Print it or download the PDF.',
     },
 ];
 
@@ -83,160 +81,148 @@ export const complianceFeatures: FeatureItem[] = [
     },
     {
         icon: Percent,
-        name: 'Withholding Tax',
-        detail: 'BIR monthly table in effect since January 2023.',
-    },
-    {
-        icon: FileText,
-        name: 'BIR 2316',
-        detail: 'Pay and tax totals for each employee’s certificate.',
+        name: 'Withholding tax',
+        detail: 'BIR table in effect since January 2023.',
     },
     {
         icon: HandCoins,
-        name: 'Loan Deductions',
-        detail: 'SSS, Pag-IBIG and company loan payments.',
+        name: 'Loans and cash advances',
+        detail: 'SSS, Pag-IBIG and company loans, deducted until the balance is zero.',
+    },
+    {
+        icon: Gift,
+        name: '13th month pay',
+        detail: 'Its own payroll run, from the basic pay earned in the year.',
     },
 ];
 
 export const timekeepingFeatures: FeatureItem[] = [
     {
-        icon: Fingerprint,
-        name: 'Biometric Integration',
-        detail: 'Imports time logs from your devices.',
+        icon: Smartphone,
+        name: 'Time clock on the phone',
+        detail: 'Employees time in and out from the portal, on one phone they register.',
     },
     {
         icon: MapPin,
-        name: 'GPS Attendance',
-        detail: 'Records the location when field staff clock in.',
+        name: 'Work sites',
+        detail: 'Give each site a location and a radius. Block or flag a time-in from outside it.',
     },
     {
-        icon: ScanFace,
-        name: 'Face Recognition',
-        detail: 'Checks the employee’s face at clock-in.',
-    },
-    {
-        icon: Clock,
-        name: 'Time Tracking',
-        detail: 'Counts regular, late and undertime hours.',
+        icon: ClipboardList,
+        name: 'Daily attendance sheet',
+        detail: 'Or enter time in and time out for the whole team yourself.',
     },
     {
         icon: CalendarClock,
-        name: 'Shift Scheduling',
-        detail: 'Plans day, mid and graveyard shifts.',
+        name: 'Shift schedules',
+        detail: 'Assign shifts by week, or shuffle them so people take turns. The week downloads as a PDF.',
     },
     {
         icon: Timer,
-        name: 'Overtime Approval',
-        detail: 'Sends only approved hours to payroll.',
+        name: 'Overtime approval',
+        detail: 'Overtime is paid only after you approve it.',
     },
 ];
 
+/** Names, days and laws as the app suggests them on the Leave Types page. */
 export const leaveTypes: (FeatureItem & { used: number; total: number })[] = [
     {
         icon: Palmtree,
-        name: 'Vacation Leave',
-        detail: 'Accrued or granted yearly.',
-        used: 6,
-        total: 15,
+        name: 'Service Incentive Leave',
+        detail: 'Labor Code, Art. 95',
+        used: 2,
+        total: 5,
     },
     {
         icon: HeartPulse,
         name: 'Sick Leave',
-        detail: 'With medical certificate upload.',
-        used: 2,
-        total: 15,
-    },
-    {
-        icon: Siren,
-        name: 'Emergency Leave',
-        detail: 'For urgent absences.',
+        detail: 'Company policy',
         used: 1,
-        total: 3,
+        total: 5,
     },
     {
         icon: Baby,
         name: 'Maternity Leave',
-        detail: '105 days under RA 11210.',
+        detail: 'RA 11210',
         used: 0,
         total: 105,
     },
     {
         icon: Hand,
         name: 'Paternity Leave',
-        detail: '7 days under RA 8187.',
+        detail: 'RA 8187',
         used: 0,
         total: 7,
     },
 ];
 
-export const leaveWorkflow: FeatureItem = {
-    icon: Workflow,
-    name: 'Leave Approval Workflow',
-    detail: 'Requests go from the employee to the manager, then HR. Approved days carry into the next payroll.',
-};
-
 export const employeeFeatures: FeatureItem[] = [
     {
-        icon: IdCard,
-        name: 'Employee Profiles',
-        detail: 'Government numbers, contacts and pay history.',
+        icon: FileSpreadsheet,
+        name: 'Import from Excel or CSV',
+        detail: 'Download the template, fill it in and upload it. Export the list any time.',
     },
     {
-        icon: FileSignature,
-        name: 'Contracts',
-        detail: 'Terms, renewals and end dates.',
+        icon: Network,
+        name: 'Departments, positions, salary grades',
+        detail: 'Suggested from your type of business, then edited to fit.',
     },
     {
-        icon: FolderOpen,
-        name: 'Documents',
-        detail: 'IDs, clearances and memos.',
-    },
-    {
-        icon: BadgeCheck,
-        name: 'Performance',
-        detail: 'Reviews and goals by period.',
-    },
-    {
-        icon: TrendingUp,
-        name: 'Promotions',
-        detail: 'Dated role and salary changes.',
-    },
-    {
-        icon: Boxes,
-        name: 'Asset Tracking',
-        detail: 'Laptops, phones and uniforms issued to each person.',
+        icon: History,
+        name: 'Audit log',
+        detail: 'Each change is kept with who made it and when. Entries cannot be edited.',
     },
 ];
 
 export const selfServiceFeatures: FeatureItem[] = [
     {
         icon: ReceiptText,
-        name: 'View Payslip',
-        detail: 'Opens the payslip for each cut-off.',
+        name: 'Payslips',
+        detail: 'Opens each approved payslip and downloads it as a PDF.',
     },
     {
         icon: CalendarPlus,
-        name: 'File Leave',
-        detail: 'Shows the leave balance before they pick dates.',
+        name: 'File leave',
+        detail: 'Shows the balance before they pick dates. They can attach a file.',
     },
     {
         icon: CalendarCheck,
-        name: 'View Attendance',
-        detail: 'Shows missing time logs before payday.',
+        name: 'Attendance',
+        detail: 'Lists their days for the cut-off, so gaps are seen before payday.',
     },
     {
-        icon: FileDown,
-        name: 'Download Tax Forms',
-        detail: 'Saves BIR 2316 without a request to HR.',
+        icon: Smartphone,
+        name: 'Time in and out',
+        detail: 'From the home screen of the portal, if you turn the time clock on.',
     },
     {
         icon: UserPen,
-        name: 'Update Profile',
-        detail: 'Sends a new address or number to HR for approval.',
+        name: 'Profile',
+        detail: 'They keep their own contact details and photo up to date.',
     },
     {
-        icon: Bell,
-        name: 'Notifications',
-        detail: 'Payslips, approvals and schedule changes.',
+        icon: Mail,
+        name: 'Invite by email',
+        detail: 'You send an invite link. They set their own password.',
     },
 ];
+
+/** The four reports and their views, as listed on the Reports page. */
+export const reports = [
+    {
+        name: 'Payroll',
+        views: ['By employee', 'By department', 'By payroll', 'Loan balances'],
+    },
+    {
+        name: 'Contributions',
+        views: ['Summary', 'SSS', 'PhilHealth', 'Pag-IBIG', 'Withholding tax'],
+    },
+    {
+        name: 'Employees',
+        views: ['Master list', 'Headcount', 'Hires and exits'],
+    },
+    {
+        name: 'Leave',
+        views: ['Balances', 'Days taken', 'By leave type'],
+    },
+] as const;
